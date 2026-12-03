@@ -6,6 +6,8 @@ date: 2026-12-03
 lang: ja
 ref: offline-metrics-business-kpi
 permalink: /ja/offline-metrics-business-kpi/
+translation: /en/offline-metrics-business-kpi/
+translation_label: "English"
 ---
 
 検索ランキングの改善では、nDCG などのオフライン指標が上がったモデルを A/B テストにかける。ところが、オフライン指標は上がったのに、CVR や売上といったオンライン KPI が上がらないことがある。
