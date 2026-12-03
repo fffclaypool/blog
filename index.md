@@ -9,11 +9,11 @@ title: ""
 
 <ul class="post-list">
   <li>
-    <span class="lang-badge">JA</span>
-    <a href="{{ '/ja/' | relative_url }}">日本語の記事一覧</a>
+    <span class="post-list-date">日本語</span>
+    <a href="{{ '/ja/' | relative_url }}">記事一覧</a>
   </li>
   <li>
-    <span class="lang-badge">EN</span>
-    <a href="{{ '/en/' | relative_url }}">Posts in English</a>
+    <span class="post-list-date">English</span>
+    <a href="{{ '/en/' | relative_url }}">Posts</a>
   </li>
 </ul>

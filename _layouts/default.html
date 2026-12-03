@@ -16,114 +16,183 @@ window.MathJax = {
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 
 <style>
+  /*
+    本文は明朝・セリフ体、表や図の説明などの付随情報はゴシック体で組む。
+    本文をゴシック体に戻す場合は --body を var(--sans) にする。
+  */
   :root {
-    --fg: #2b2b30;
-    --muted: #8a8a92;
-    --bg: #ffffff;
-    --accent: #2f6fd0;
-    --accent-deep: #1e54a8;
-    --pill-bg: #e8f0fb;
-    --pill-fg: #2f6fd0;
-    --callout-bg: #eef4fc;
-    --callout-border: #cfe0f6;
-    --rule: #e6e6ea;
-    --header-bg: #f6f7f9;
-    --code-bg: #f1ede3;
+    --ink: #1c1c1c;
+    --sub: #636363;
+    --rule: #dcdcdc;
+    --link: #0a4a9c;
+    --code-bg: #f5f5f3;
+    --serif: Charter, "Iowan Old Style", "Palatino Linotype", Georgia,
+             "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+    --sans: "Helvetica Neue", Arial,
+            "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    --mono: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --body: var(--serif);
+    --measure: 40rem;   /* 本文1行は全角40字 */
+    --figure: 46rem;    /* 図は本文より少し広く取る */
+    --gutter: 24px;
   }
+  html[lang="en"] { --measure: 35rem; }
+
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { font-size: 106.25%; scroll-behavior: smooth; }
   body {
-    font-family: "Hiragino Sans", "Yu Gothic", "Helvetica Neue", Arial, sans-serif;
-    color: var(--fg); background: var(--bg);
-    margin: 0; line-height: 1.85; font-size: 16px;
+    margin: 0;
+    font-family: var(--body);
+    color: var(--ink); background: #fff;
+    line-height: 1.95;
+    line-break: strict;
+    counter-reset: figure;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[lang="en"] body { line-height: 1.7; }
+
+  /* 枠組み */
+  .site-header, .wrap, .site-footer {
+    max-width: calc(var(--measure) + var(--gutter) * 2);
+    margin: 0 auto;
+    padding-left: var(--gutter); padding-right: var(--gutter);
   }
   .site-header {
-    border-bottom: 1px solid var(--rule);
-    padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1em;
+    padding-top: 28px;
+    font-family: var(--sans); font-size: 0.86rem;
   }
-  .site-title {
-    font-weight: 700; font-size: 1.1rem; color: var(--fg);
-    text-decoration: none; letter-spacing: 0.01em;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 96px; }
+  .site-title { font-weight: 600; color: var(--ink); text-decoration: none; }
+  .site-lang { color: var(--sub); text-decoration-color: var(--rule); }
+  .wrap { padding-top: 64px; padding-bottom: 96px; }
   .site-footer {
-    border-top: 1px solid var(--rule); color: var(--muted);
-    font-size: 0.84rem; text-align: center; padding: 24px;
+    padding-bottom: 48px;
+    font-family: var(--sans); font-size: 0.8rem; color: var(--sub);
   }
 
-  h1, h2, h3 { line-height: 1.4; }
-  .post-title { font-size: 2rem; font-weight: 700; margin: 0 0 6px; }
-  .post-desc { color: var(--muted); margin: 0 0 4px; font-size: 0.98rem; }
-  .post-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 28px; }
+  /* 見出し */
+  h1, h2, h3 { font-weight: 700; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+  h1, .post-title { font-size: 1.85rem; margin: 0 0 0.7em; }
+  h2 { font-size: 1.4rem; margin: 3.2em 0 0.9em; scroll-margin-top: 20px; }
+  h3 { font-size: 1.12rem; margin: 2.3em 0 0.6em; }
+  html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3 { line-height: 1.3; }
 
-  h2 {
-    font-size: 1.45rem; font-weight: 700; margin-top: 2.8em;
-    padding-left: 14px; border-left: 5px solid var(--accent);
-    scroll-margin-top: 20px;
+  /* 記事の冒頭 */
+  .post-desc { margin: 0 0 1.4em; color: var(--sub); line-height: 1.8; }
+  .post-meta {
+    margin: 0 0 3.2em; padding-top: 0.8em;
+    border-top: 1px solid var(--ink);
+    font-family: var(--sans); font-size: 0.86rem; color: var(--sub);
+    font-variant-numeric: tabular-nums;
   }
-  h3 { font-size: 1.18rem; font-weight: 700; margin-top: 2em; color: var(--accent-deep); }
 
-  p { margin: 12px 0; }
-  a { color: var(--accent); }
-
-  .pill {
-    display: inline-block; background: var(--pill-bg); color: var(--pill-fg);
-    font-size: 0.72rem; font-weight: 600; padding: 3px 11px;
-    border-radius: 999px; vertical-align: middle; margin-left: 6px;
-    letter-spacing: 0.02em;
+  /* 本文 */
+  p { margin: 1em 0; }
+  html[lang="ja"] .post-content p { text-align: justify; }
+  ul, ol { padding-left: 1.5em; }
+  li { margin: 0.35em 0; }
+  a {
+    color: var(--link);
+    text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgba(10, 74, 156, 0.35);
   }
-  p.note { color: var(--muted); font-size: 0.88rem; margin-top: 10px; line-height: 1.7; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
   blockquote {
-    background: var(--callout-bg); border: 1px solid var(--callout-border);
-    border-left: 4px solid var(--accent); border-radius: 8px;
-    margin: 22px 0; padding: 6px 22px; font-size: 0.95rem;
+    margin: 1.8em 0; padding: 0.1em 0 0.1em 1.2em;
+    border-left: 3px solid var(--rule);
+    font-size: 0.95em;
   }
-  blockquote strong { color: var(--accent-deep); }
-  blockquote ul { margin: 8px 0; }
+  blockquote ul { margin: 0.5em 0; }
 
-  table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 0.93rem; }
-  th, td { border: 1px solid var(--rule); padding: 9px 13px; text-align: left; }
-  th { background: var(--header-bg); font-weight: 600; }
+  /* 見出しに添える補足（旧 pill）と注記 */
+  .pill {
+    margin-left: 0.7em;
+    font-family: var(--sans); font-size: 0.78rem; font-weight: 400; color: var(--sub);
+  }
+  p.note { color: var(--sub); font-size: 0.9rem; line-height: 1.8; }
 
+  /* 表：上下に太い罫、見出し行の下に細い罫 */
+  table {
+    width: 100%; margin: 2em 0; border-collapse: collapse;
+    border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+    font-family: var(--sans); font-size: 0.86rem; line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td { padding: 0.6em 1em 0.6em 0; text-align: left; vertical-align: top; }
+  th:last-child, td:last-child { padding-right: 0; }
+  th { font-weight: 600; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  td { border-bottom: 1px solid #ebebeb; }
+  tr:last-child td { border-bottom: 0; }
+
+  /* コード */
   code {
-    background: var(--code-bg); padding: 1px 6px; border-radius: 3px;
-    font-size: 0.9em; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--mono); font-size: 0.86em;
+    background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 3px;
   }
-  pre { background: #f6f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
-  pre code { background: none; padding: 0; }
+  pre {
+    margin: 1.8em 0; padding: 1em 1.2em;
+    background: var(--code-bg); border-radius: 3px;
+    font-size: 0.8rem; line-height: 1.65; overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
 
+  /* 図：本文幅より広く取り、説明文に通し番号を付ける */
   .post-content img { max-width: 100%; height: auto; }
-  figure { margin: 30px 0; text-align: center; }
-  figure img {
-    max-width: 100%; height: auto;
-    border: 1px solid var(--card-border); border-radius: 10px;
-    background: #fff; padding: 12px;
+  figure {
+    counter-increment: figure;
+    margin-top: 2.6em; margin-bottom: 2.6em;
+    margin-left: min(0px, calc((var(--measure) - min(var(--figure), 100vw - var(--gutter) * 2)) / 2));
+    margin-right: min(0px, calc((var(--measure) - min(var(--figure), 100vw - var(--gutter) * 2)) / 2));
   }
-  figcaption { color: var(--muted); font-size: 0.86rem; margin-top: 10px; line-height: 1.7; }
-
-  mjx-container[display="true"] { margin: 18px 0 !important; overflow-x: auto; overflow-y: hidden; }
-
-  .post-list { list-style: none; padding: 0; }
-  .post-list li { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .post-list-date { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .lang-badge {
-    display: inline-block; background: var(--header-bg); color: var(--muted);
-    font-size: 0.7rem; font-weight: 600; padding: 1px 8px; border-radius: 999px;
-    border: 1px solid var(--rule); letter-spacing: 0.05em;
+  figure img { display: block; margin: 0 auto; }
+  figcaption {
+    max-width: var(--measure); margin: 1em auto 0;
+    font-family: var(--sans); font-size: 0.82rem; line-height: 1.75; color: var(--sub);
   }
-  .lang-switch { margin: 0 0 24px; font-size: 0.9rem; }
-  .lang-switch a {
-    display: inline-block; padding: 4px 14px; border: 1px solid var(--callout-border);
-    background: var(--callout-bg); border-radius: 999px; text-decoration: none;
+  figcaption::before { content: "図" counter(figure) "\3000"; font-weight: 600; color: var(--ink); }
+  html[lang="en"] figcaption::before { content: "Figure " counter(figure) ".\00a0"; }
+
+  mjx-container[display="true"] { margin: 1.5em 0 !important; overflow-x: auto; overflow-y: hidden; }
+
+  /* 記事一覧 */
+  .post-list { list-style: none; margin: 0; padding: 0; }
+  .post-list li {
+    display: grid; grid-template-columns: 6.5em 1fr; column-gap: 1em;
+    margin: 0; padding: 0.95em 0;
+  }
+  .post-list-date {
+    font-family: var(--sans); font-size: 0.84rem; color: var(--sub);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .post-list a { color: var(--ink); font-weight: 700; text-decoration: none; line-height: 1.6; }
+  .post-list a:hover { text-decoration: underline; }
+  .post-list-desc {
+    grid-column: 2; margin: 0.3em 0 0;
+    font-size: 0.86rem; line-height: 1.75; color: var(--sub);
+  }
+
+  @media (max-width: 640px) {
+    html { font-size: 100%; }
+    h1, .post-title { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    .wrap { padding-top: 40px; }
+    table { display: block; overflow-x: auto; }
+    th { white-space: normal; }
+    .post-list li { grid-template-columns: 1fr; }
+    .post-list-desc { grid-column: 1; }
   }
 </style>
 </head>
 <body>
+{% if page.lang == 'en' %}{% assign home = '/en/' %}{% assign other = '/ja/' %}{% assign other_label = '日本語' %}{% assign other_lang = 'ja' %}{% elsif page.lang == 'ja' %}{% assign home = '/ja/' %}{% assign other = '/en/' %}{% assign other_label = 'English' %}{% assign other_lang = 'en' %}{% else %}{% assign home = '/' %}{% endif %}
+{% if page.translation %}{% assign other = page.translation %}{% endif %}
 <header class="site-header">
-  {% if page.lang == 'en' %}{% assign home = '/en/' %}{% elsif page.lang == 'ja' %}{% assign home = '/ja/' %}{% else %}{% assign home = '/' %}{% endif %}
   <a class="site-title" href="{{ home | relative_url }}">{{ site.title }}</a>
+  {% if other %}<a class="site-lang" href="{{ other | relative_url }}" lang="{{ other_lang }}">{{ other_label }}</a>{% endif %}
 </header>
 <main class="wrap">
 {{ content }}
