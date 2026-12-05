@@ -31,7 +31,7 @@ OpenAI positions its FDEs as the people who close the gap between what a model a
 
 ## Go on site and set the business KPI and its target
 
-Decide the number to move before deciding what to build. Choose a number that expresses the customer's business result, such as handling time, volume handled, cost, or revenue, as the business KPI, and agree with the customer on how far to move it. OpenAI's FDE team also puts starting from the outcome as its first principle.
+Decide the number to move before deciding what to build. Choose a number that expresses the customer's business result, such as handling time, volume handled, cost, or revenue, as the business KPI, and agree with the customer on how far to move it.
 
 Setting a business KPI requires knowing the work. OpenAI's FDEs spend several weeks on site to understand the whole flow of work before choosing a target. Atlassian's FDE team says it first maps who is involved, which systems hold the necessary knowledge, and where handoffs stall.
 
@@ -68,9 +68,9 @@ In this example, research and writing together come to 35%, which reaches the 30
 
 Choose targets by both share and feasibility. Tasks with a large share that cannot be reduced technically, and tasks that are easy to automate but have a small share, come later.
 
-Do not settle the expected reduction at a desk. Try it by hand on a few real cases. OpenAI's FDE team also says that in the first phase it builds something that works quickly and puts it in front of users. Keep the estimate as a range, not a single value.
+Do not settle the expected reduction at a desk. Try it by hand on a few real cases. Keep the estimate as a range, not a single value.
 
-Even after the target is chosen, an LLM is not always the best tool. Processing that can be written as rules, such as checking that required fields are present or that dates are consistent, should be implemented as ordinary code. Ordinary code gives the same result every time, is easy to verify, and costs less. Use the LLM for the parts that rules cannot express, such as reading free text and drafting documents. OpenAI's FDE team also makes it a principle to prefer simple solutions that work reliably.
+Even after the target is chosen, an LLM is not always the best tool. Processing that can be written as rules, such as checking that required fields are present or that dates are consistent, should be implemented as ordinary code. Ordinary code gives the same result every time, is easy to verify, and costs less. Use the LLM for the parts that rules cannot express, such as reading free text and drafting documents.
 
 ## Build offline metrics that track the business KPI
 
