@@ -10,7 +10,7 @@ translation: /ja/experiment-design/
 translation_label: "日本語"
 ---
 
-An A/B test tells you whether a change moved the KPI. Whether you can trust the result depends on what was decided before the test started. With too small a sample, a change that works comes out as "no significant difference". If you watch the result and stop partway, a change that does nothing tends to come out as "significant".
+An A/B test tells you whether a change moved the KPI. Whether you can trust the result depends on the design of the experiment. With too small a sample, a change that works comes out as "no significant difference". If you watch the result and stop partway, a change that does nothing tends to come out as "significant".
 
 This article uses e-commerce search as the example and goes through why A/B tests are needed and what to decide before starting one.
 
@@ -20,24 +20,21 @@ Comparing the KPI before and after a release does not tell you the effect of the
 
 An A/B test splits users at random into two groups and applies the change to only one of them. Seasons and sales affect both groups in the same way, so the difference between the groups can be attributed to the change.
 
-Prior expectations and offline evaluation do not replace an A/B test.
-
-- Microsoft reports that fewer than one third of the ideas it evaluated in controlled experiments improved the metric they were meant to improve. Many changes that looked effective before they were built do not work.
-- Booking.com reports finding no correlation between the improvement in the offline metrics of its machine learning models and the improvement in online outcomes. A model that is better offline does not necessarily change user behavior.
+Prior expectations and offline evaluation do not replace an A/B test. How users actually behave is not known until the change is released and compared.
 
 ## Calculate the detectable difference first
 
-There is a lower limit to the difference an A/B test can detect. This limit is called the minimum detectable effect (MDE). A change whose true effect is smaller than the MDE tends to come out as "no significant difference" even though it works.
+There is a lower limit to the difference an A/B test can detect. Even when both groups see the same thing, their conversion rates differ slightly by chance. If the difference caused by the change is smaller than this chance variation, you cannot tell whether it comes from the change or from chance. The smallest difference that can be told apart is called the minimum detectable effect (MDE). A change whose true effect is smaller than the MDE tends to come out as "no significant difference" even though it works.
 
-The MDE can be calculated before the test from the sample size and the variability of the metric. With a significance level of 5% (two-sided) and power of 80%, the sample size $$n$$ needed per group is approximated by the formula below. Kohavi et al. present it as a rule of thumb in their book. $$\delta$$ is the difference you want to detect and $$\sigma^2$$ is the variance of the metric.
+The chance variation shrinks as the sample grows. The MDE can therefore be calculated before the test from the sample size and the variability of the metric. With a significance level of 5% (two-sided) and power of 80%, the sample size $$n$$ needed per group is approximated by the formula below. Kohavi et al. present it as a rule of thumb in their book.<sup id="note-ref-1"><a href="#note-1">1</a></sup> $$\delta$$ is the difference you want to detect and $$\sigma^2$$ is the variance of the metric.
 
 $$
 n \approx \frac{16\,\sigma^2}{\delta^2}
 $$
 
-For a proportion such as conversion rate, the variance is $$\sigma^2 = p(1-p)$$, where $$p$$ is the proportion. Power of 80% means that when the true difference is $$\delta$$, the test detects it as significant four times out of five.
+For a proportion such as conversion rate, the variance is $$\sigma^2 = p(1-p)$$, where $$p$$ is the proportion.<sup id="note-ref-2"><a href="#note-2">2</a></sup> Power of 80% means that when the true difference is $$\delta$$, the test detects it as significant four times out of five.
 
-Suppose the conversion rate per search is 3.0% and you want to detect a difference of 0.1pt, that is, 3.0% versus 3.1%. Write the proportions as decimals and put $$p = 0.03$$ and $$\delta = 0.001$$ into the formula.
+For $$p$$, use the conversion rate measured on recent data before the test. The control group is expected to stay close to this value during the test. Suppose the pre-test rate per search is 3.0% and you want to be able to detect a rise to 3.1% caused by the change. The difference to detect is 0.1pt. Write the proportions as decimals and put $$p = 0.03$$ and $$\delta = 0.001$$ into the formula.
 
 $$
 \sigma^2 = 0.03 \times 0.97 = 0.0291
@@ -65,9 +62,9 @@ $$
 
 ### Compare the estimated effect with the MDE
 
-Take e-commerce search and compare the estimated effect of each change with the MDE. The conversion rate per search is 3.0%, and there are two candidate changes. The numbers below are made up for illustration and do not come from a real case.
+Take e-commerce search and compare the estimated effect of each change with the MDE. As in the calculation above, the pre-test conversion rate per search is 3.0%, and there are two candidate changes. The numbers below are made up for illustration and do not come from a real case.
 
-- A corrects spelling variants to reduce searches that return no results. Searches with no results make up 4% of all searches. Assume half of them start returning results and 3.0% of those lead to a purchase. The estimated improvement in conversion rate is 4% × 0.5 × 3.0% = 0.06pt.
+- A corrects spelling variants in search queries to reduce searches that return no results. Spelling variants are different ways of writing the same thing, such as "t-shirt" and "tee shirt". When the query is written differently from the product name, the search returns nothing even though a matching product exists. Searches with no results make up 4% of all searches. Assume half of them start returning results and 3.0% of those lead to a purchase. The estimated improvement in conversion rate is 4% × 0.5 × 3.0% = 0.06pt.
 - B improves ranking to reduce searches that return results but get no click. These make up 46% of all searches. Assume one in ten of them gets a click and 6.0% of the clicked searches lead to a purchase. The estimated improvement is 46% × 0.1 × 6.0% = 0.28pt.
 
 Putting each estimate in as $$\delta$$ gives the required sample size.
@@ -85,23 +82,12 @@ Suppose there are 60,000 searches a day, split evenly between two groups. Two we
 <figcaption>Experiment duration and MDE, with 60,000 searches a day and a conversion rate of 3.0%. Running four times as long only halves the MDE.</figcaption>
 </figure>
 
-Testing a change whose estimate is below the MDE as it is will most likely end in "no significant difference". That result does not tell you whether the change has no effect or has an effect the test could not detect. Before starting, decide which of the following to do.
+Testing a change whose estimate is below the MDE as it is will most likely end in "no significant difference". That result does not tell you whether the change has no effect or has an effect the test could not detect. Before starting, decide which of the following two to do.
 
 - Run longer, or assign a larger share of traffic to the change, to secure the sample.
-- Compare only the searches the change reaches, as described in the next section.
 - Skip the test. A change whose estimate is small relative to the target is low priority even if it could be detected.
 
 The effect estimate is useful not only for choosing a change but also for judging whether a test is feasible. How to build the estimate is covered in [the article on sizing the problem](/blog/en/problem-first-solution/).
-
-### Compare only the searches the change reaches
-
-Change A alters the result only for searches that return nothing in the current system, which is 4% of all searches. The other 96% return the same results in both groups. That 96% adds no difference between the groups and only adds variability.
-
-Restricting the analysis to the searches the change reaches makes the difference easier to detect. In the control group, searches with no results do not lead to a purchase, so their conversion rate is 0%. In the treatment group, half of them return results and 3.0% of those convert under the assumption above, so the conversion rate is 0.5 × 3.0% = 1.5%. At the same significance level and power, detecting this difference takes about 500 no-result searches per group. That corresponds to about 13,000 searches overall, roughly one hundredth of what the comparison over all searches needs.
-
-To restrict the analysis, you must be able to tell, for searches in the treatment group too, whether the current system would have returned nothing. Log the result count of the current system in the treatment group as well.
-
-Detecting the difference this way does not change the effect on the overall KPI, which stays at 0.06pt. The judgment that the problem is small remains, separately from whether the effect can be detected.
 
 ## Choose the randomization unit
 
@@ -119,20 +105,9 @@ Changes that users notice, such as the look of a page, are assigned by user.
 
 Keep the unit of assignment and the unit of analysis the same. If you assign by user and compute conversion rate per search, searches by the same user are not independent, and the variance computed with the formula above is smaller than the real one. Chance differences are then more likely to be judged significant. When the units differ, compute the variance with the delta method or the bootstrap.
 
-The table in the previous chapter shows the counts for assignment by search. For assignment by user, recalculate with the variance of the per-user values.
-
 ### When the groups affect each other
 
-An A/B test assumes that the assignment of one user does not affect the outcome of another. In services where users share inventory or supply, this assumption breaks.
-
-Suppose bookings by the treatment group increase in a lodging marketplace. Those listings can no longer be booked by the control group, and control bookings fall. The difference between the groups contains both the increase in treatment and the decrease in control, and the effect looks larger than it is.
-
-Holtz et al. ran user-level assignment and cluster-level assignment at the same time on Airbnb and compared them. Of the effect estimated with user-level assignment, 32.6% was bias caused by interference between the groups.
-
-There are two countermeasures.
-
-- Cluster randomization groups units that are likely to affect each other and assigns them together. The Airbnb experiment clustered similar listings. Bias goes down, but with fewer units, power goes down too.
-- A switchback test uses a pair of region and time window as the unit and switches the change on and off. DoorDash uses it to compare ways of assigning orders to couriers, because splitting the couriers in one region into two groups would let each group affect the other's outcome. A switchback test cannot measure effects that persist across time windows or the process of users getting used to a change.
+An A/B test assumes that the assignment of one user does not affect the outcome of another. In services where users share inventory or supply, such as lodging booking or delivery, this assumption breaks. When bookings by the treatment group increase, the control group can no longer book those listings, and the effect looks larger than it is. In that case, use cluster randomization, which assigns units that are likely to affect each other together, or a switchback test, which switches the change on and off for each pair of region and time window.
 
 ### Interleaving for comparing rankings
 
@@ -143,8 +118,8 @@ Netflix reports that interleaving reached the same power with less than one hund
 Interleaving only tells you which results are more likely to be chosen. It cannot measure KPIs such as purchase amount or retention. Netflix narrows down many candidates with interleaving and runs A/B tests only on the ones that remain. It also serves to check, with little traffic, whether a ranking that improved in offline evaluation is preferred by real users.
 
 <figure>
-<svg viewBox="0 0 720 246" role="img" aria-label="User-level assignment, switchback, and interleaving" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="120.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">User-level assignment</text><rect x="12" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="120.0" y="202" font-size="12" fill="#636363" text-anchor="middle">Each user gets A or B</text><text x="360.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">Switchback</text><rect x="252" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="360.0" y="202" font-size="12" fill="#636363" text-anchor="middle">Switch per region (R) and time window</text><text x="600.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">Interleaving</text><rect x="492" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="600.0" y="202" font-size="12" fill="#636363" text-anchor="middle">Mix results from A and B in one list</text><circle cx="45" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="45" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="45" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="286" y="69" font-size="11.5" fill="#636363" text-anchor="end">R1</text><rect x="292" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="286" y="99" font-size="11.5" fill="#636363" text-anchor="end">R2</text><rect x="292" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="286" y="129" font-size="11.5" fill="#636363" text-anchor="end">R3</text><rect x="292" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><line x1="292" y1="150" x2="452" y2="150" stroke="#1c1c1c" stroke-width="1"/><path d="M450 146 L458 150 L450 154 Z" fill="#1c1c1c"/><text x="373" y="168" font-size="11.5" fill="#636363" text-anchor="middle">Time</text><text x="526" y="56.0" font-size="11.5" fill="#636363" text-anchor="end">#1</text><rect x="534" y="42.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="55.5" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><text x="526" y="78.5" font-size="11.5" fill="#636363" text-anchor="end">#2</text><rect x="534" y="64.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="78.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="526" y="101.0" font-size="11.5" fill="#636363" text-anchor="end">#3</text><rect x="534" y="87.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="100.5" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><text x="526" y="123.5" font-size="11.5" fill="#636363" text-anchor="end">#4</text><rect x="534" y="109.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="123.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="526" y="146.0" font-size="11.5" fill="#636363" text-anchor="end">#5</text><rect x="534" y="132.0" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="145.5" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="526" y="168.5" font-size="11.5" fill="#636363" text-anchor="end">#6</text><rect x="534" y="154.5" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="168.0" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><rect x="270" y="222" width="14" height="14" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><text x="290" y="234" font-size="12.5" fill="#1c1c1c">A (current)</text><rect x="382" y="222" width="14" height="14" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="402" y="234" font-size="12.5" fill="#1c1c1c">B (new)</text></svg>
-<figcaption>Ways of assigning. A switchback assigns A and B to pairs of region and time window; interleaving assigns them to positions within a list.</figcaption>
+<svg viewBox="0 0 720 246" role="img" aria-label="User-level assignment and interleaving" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="240.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">User-level assignment</text><rect x="132" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="240.0" y="202" font-size="12" fill="#636363" text-anchor="middle">Each user gets A or B</text><text x="480.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">Interleaving</text><rect x="372" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="480.0" y="202" font-size="12" fill="#636363" text-anchor="middle">Mix results from A and B in one list</text><circle cx="165" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="406" y="56.0" font-size="11.5" fill="#636363" text-anchor="end">#1</text><rect x="414" y="42.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="55.5" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><text x="406" y="78.5" font-size="11.5" fill="#636363" text-anchor="end">#2</text><rect x="414" y="64.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="78.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="406" y="101.0" font-size="11.5" fill="#636363" text-anchor="end">#3</text><rect x="414" y="87.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="100.5" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><text x="406" y="123.5" font-size="11.5" fill="#636363" text-anchor="end">#4</text><rect x="414" y="109.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="123.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="406" y="146.0" font-size="11.5" fill="#636363" text-anchor="end">#5</text><rect x="414" y="132.0" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="145.5" font-size="11.5" fill="#1c1c1c" text-anchor="middle">From A</text><text x="406" y="168.5" font-size="11.5" fill="#636363" text-anchor="end">#6</text><rect x="414" y="154.5" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="168.0" font-size="11.5" fill="#ffffff" text-anchor="middle">From B</text><rect x="270" y="222" width="14" height="14" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><text x="290" y="234" font-size="12.5" fill="#1c1c1c">A (current)</text><rect x="382" y="222" width="14" height="14" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="402" y="234" font-size="12.5" fill="#1c1c1c">B (new)</text></svg>
+<figcaption>Ways of assigning. Interleaving assigns A and B to positions within a list.</figcaption>
 </figure>
 
 ## Decide the duration and the stopping rule
@@ -202,15 +177,13 @@ An A/A test checks three things.
 - Whether the share of significant results matches the significance level. Across repeated A/A tests about 5% should be significant. If more are, the variance is being underestimated. This tends to happen when the unit of assignment and the unit of analysis differ.
 - How large the variance of the metric is. This gives the $$\sigma^2$$ for the sample size formula from real data.
 
-Kohavi et al. describe re-splitting past data many times to repeat A/A tests and checking that the p-values are evenly distributed. This checks the analysis pipeline without using live traffic.
-
 ### Check the assignment ratio in every test
 
 Even after an A/A test has checked the system, the ratio can be off in an individual test. A sample ratio mismatch (SRM) is the state where traffic was split evenly but the counts left in the analysis are not even.
 
 Suppose the setting should give 50,000 each and 50,500 and 49,500 remain. The gap is only 1%, but the p-value of a chi-squared test is about 0.002, which is unlikely to be chance. Data from particular users or particular situations is probably missing from one group. Causes include errors that occur in only one group, drop-off from redirects, and uneven bot filtering.
 
-In a test with an SRM, the remaining data is not under the same conditions in the two groups, so do not use the metric difference for the decision. Find the cause first. According to Fabijan et al., about 6% of A/B tests at Microsoft show an SRM.
+In a test with an SRM, the remaining data is not under the same conditions in the two groups, so find the cause first instead of using the metric difference for the decision.
 
 ## What to write down before the test starts
 
@@ -225,18 +198,38 @@ Before the test, write the following items in a document. This prevents changing
 | Duration | A number of days that is a multiple of one week. Any overlapping sale or promotion |
 | Stopping rule | When the result is tested. The test used if stopping early is allowed |
 | Guardrail metrics | Acceptable degradation and the threshold for stopping the test |
-| Checks | A/A test result. SRM test. Share of traffic the change reached |
+| Checks | A/A test result. SRM test |
 | Decision per outcome | Which results lead to shipping, not shipping, or further investigation |
+
+---
+
+<span id="note-1"></span>1\. The coefficient 16 is a rounding of $$2 \times (1.96 + 0.84)^2 \approx 15.7$$, where 1.96 corresponds to a two-sided significance level of 5% and 0.84 to power of 80%. Other conditions give other coefficients: about 21 for power of 90%, and about 12.4 for a one-sided test. For proportions, some formulas compute the variance of each group separately and add them, and others compute it from the pooled proportion of the two groups. The result changes slightly with the formula, but the order of magnitude of the required sample does not. When a sample size calculator gives a number that differs from this formula, this is usually the reason. <a href="#note-ref-1">↩</a>
+
+<span id="note-2"></span>2\. Write the outcome of one search as 1 if it led to a purchase and 0 if not. The variance then follows as below.
+
+| Outcome | Value | Probability |
+| --- | --- | --- |
+| Purchase | 1 | $$p$$ |
+| No purchase | 0 | $$1-p$$ |
+
+The mean is each value multiplied by its probability and summed.
+
+$$
+1 \times p + 0 \times (1-p) = p
+$$
+
+The deviation from the mean is $$1-p$$ for a purchase and $$-p$$ for no purchase. The variance is each squared deviation multiplied by its probability and summed.
+
+$$
+(1-p)^2 \times p + (-p)^2 \times (1-p) = p(1-p)
+$$
+
+With a conversion rate of 3.0%, the mean is 0.03 and the variance is 0.03 × 0.97 = 0.0291. <a href="#note-ref-2">↩</a>
 
 ## References
 
 - Kohavi, R., Tang, D., & Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. *Cambridge University Press*.
 - Deng, A., Knoblich, U., & Lu, J. (2018). Applying the Delta Method in Metric Analytics: A Practical Guide with Novel Ideas. *KDD 2018*.
-- Holtz, D., et al. (2025). Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-Experiment on Airbnb. *Management Science*.
-- Kastelman, D., & Ramesh, R. (2018). Switchback Tests and Randomized Experimentation Under Network Effects at DoorDash. *DoorDash Engineering Blog*.
 - Netflix Technology Blog (2017). Innovating Faster on Personalization Algorithms at Netflix Using Interleaving.
 - Johari, R., Koomen, P., Pekelis, L., & Walsh, D. (2017). Peeking at A/B Tests: Why It Matters, and What to Do About It. *KDD 2017*.
-- Kohavi, R., et al. (2009). Online Experimentation at Microsoft.
-- Bernardi, L., Mavridis, T., & Estevez, P. (2019). 150 Successful Machine Learning Models: 6 Lessons Learned at Booking.com. *KDD 2019*.
 - Armitage, P., McPherson, C. K., & Rowe, B. C. (1969). Repeated Significance Tests on Accumulating Data. *Journal of the Royal Statistical Society, Series A*, 132(2), 235–244.
-- Fabijan, A., et al. (2019). Diagnosing Sample Ratio Mismatch in Online Controlled Experiments: A Taxonomy and Rules of Thumb for Practitioners. *KDD 2019*.

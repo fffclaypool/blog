@@ -10,7 +10,7 @@ translation: /en/experiment-design/
 translation_label: "English"
 ---
 
-施策が KPI を動かしたかどうかは、A/B テストで確かめられる。ただし、その結果を信頼できるかどうかは、実験を始める前に決めた内容に左右される。サンプルが足りなければ、効果のある施策でも「有意な差なし」という結果が出る。途中で結果を見て止めれば、効果のない施策でも「有意な差あり」という結果が出やすい。
+施策によって KPI が変化したかどうかは、A/B テストで検証できる。ただし、その結果を信頼できるかどうかは、実験設計に左右される。サンプルが足りなければ、効果のある施策でも「有意な差なし」という結果が出る。途中で結果を見て止めれば、効果のない施策でも「有意な差あり」という結果が出やすい。
 
 この記事では、EC の検索を例に、A/B テストが必要な理由と、テストを始める前に決めることを整理する。
 
@@ -20,24 +20,21 @@ translation_label: "English"
 
 A/B テストでは、利用者をランダムに2つの群に分け、片方にだけ施策を適用する。季節やセールの影響は両方の群に同じようにかかるので、群の間の差は施策によるものと判断できる。
 
-事前の予想やオフラインの評価は、A/B テストの代わりにならない。
-
-- Microsoft は、対照実験で評価したアイデアのうち、指標を改善できたものは3分の1に満たなかったと報告している。作る前に効くと考えていた施策の多くは、実際には効いていない。
-- Booking.com は、機械学習モデルのオフラインの評価指標の改善と、オンラインの成果の改善との間に、相関が見られなかったと報告している。オフラインで良くなったモデルが、利用者の行動を変えるとは限らない。
+事前の予想やオフラインの評価は、A/B テストの代わりにならない。利用者が実際にどう行動するかは、公開して比べるまで分からない。
 
 ## 検出できる差を先に計算する
 
-A/B テストで検出できる差には下限がある。この下限を最小検出効果（MDE）と呼ぶ。真の効果が MDE より小さい施策は、効果があっても「有意な差なし」という結果になりやすい。
+A/B テストで検出できる差には下限がある。2つの群に同じものを見せても、CVR は偶然で少しずつ違う値になる。施策による差がこの偶然のばらつきより小さいと、施策の効果なのか偶然なのかを区別できない。区別できる最小の差を、最小検出効果（MDE）と呼ぶ。真の効果が MDE より小さい施策は、効果があっても「有意な差なし」という結果になりやすい。
 
-MDE は、サンプル数と指標のばらつきから、実験の前に計算できる。有意水準を5%（両側）、検出力を80%とすると、1群あたりに必要なサンプル数 $$n$$ は次の式で近似できる。この式は、Kohavi らの書籍で経験則として紹介されている。$$\delta$$ は検出したい差、$$\sigma^2$$ は指標の分散を表す。
+偶然のばらつきは、サンプル数を増やすと小さくなる。そのため MDE は、サンプル数と指標のばらつきから、実験の前に計算できる。有意水準を5%（両側）、検出力を80%とすると、1群あたりに必要なサンプル数 $$n$$ は次の式で近似できる。この式は、Kohavi らの書籍で経験則として紹介されている<sup id="note-ref-1"><a href="#note-1">1</a></sup>。$$\delta$$ は検出したい差、$$\sigma^2$$ は指標の分散を表す。
 
 $$
 n \approx \frac{16\,\sigma^2}{\delta^2}
 $$
 
-CVR のような割合の指標では、割合を $$p$$ として $$\sigma^2 = p(1-p)$$ で計算する。検出力80%は、真の差が $$\delta$$ のときに、5回のうち4回は有意な差として検出できることを意味する。
+CVR のような割合の指標では、割合を $$p$$ として $$\sigma^2 = p(1-p)$$ で計算する<sup id="note-ref-2"><a href="#note-2">2</a></sup>。検出力80%は、真の差が $$\delta$$ のときに、5回のうち4回は有意な差として検出できることを意味する。
 
-CVR が3.0%の検索で、3.0%と3.1%の差にあたる0.1pt を検出したい場合を計算する。割合を小数に直して、$$p = 0.03$$、$$\delta = 0.001$$ を式に入れる。
+$$p$$ には、実験前の直近のデータで測った CVR を入れる。対照群の CVR は、実験中もこの値に近いと考えられる。実験前の検索あたりの CVR が3.0%で、施策によって3.1%に上がった場合に、その差を検出できるようにしたいとする。検出したい差は0.1pt になる。割合を小数に直して、$$p = 0.03$$、$$\delta = 0.001$$ を式に入れる。
 
 $$
 \sigma^2 = 0.03 \times 0.97 = 0.0291
@@ -65,9 +62,9 @@ $$
 
 ### 見積もった効果と MDE を比べる
 
-EC の検索を例に、施策ごとに見積もった効果を MDE と比べる。検索あたりの CVR は3.0%で、施策の候補が2つあるとする。以下の数字は説明用の仮の値で、実際の事例のものではない。
+EC の検索を例に、施策ごとに見積もった効果を MDE と比べる。上の計算と同じく、実験前の検索あたりの CVR は3.0%で、施策の候補が2つあるとする。以下の数字は説明用の仮の値で、実際の事例のものではない。
 
-- A は、表記ゆれを補正して、結果が0件になる検索を減らす。0件の検索は検索全体の4%を占める。その半分で結果が出るようになり、結果が出た検索の3.0%が購入に至ると仮定すると、CVR の改善は4% × 0.5 × 3.0% = 0.06pt と見積もれる。
+- A は、検索語の表記ゆれを補正して、結果が0件になる検索を減らす。表記ゆれは、「Tシャツ」と「ティーシャツ」のように、同じものが違う書き方で入力されることを指す。検索語の書き方が商品名と違うと、該当する商品があっても結果が0件になる。0件の検索は検索全体の4%を占める。その半分で結果が出るようになり、結果が出た検索の3.0%が購入に至ると仮定すると、CVR の改善は4% × 0.5 × 3.0% = 0.06pt と見積もれる。
 - B は、ランキングを改善して、結果は出ているのに1件もクリックされない検索を減らす。この検索は検索全体の46%を占める。その1割がクリックされるようになり、クリックされた検索の6.0%が購入に至ると仮定すると、CVR の改善は46% × 0.1 × 6.0% = 0.28pt と見積もれる。
 
 この見積もりを $$\delta$$ に入れると、必要なサンプル数が決まる。
@@ -85,23 +82,12 @@ EC の検索を例に、施策ごとに見積もった効果を MDE と比べる
 <figcaption>実験の期間と MDE の関係。1日の検索が6万件、CVR が3.0%の場合。期間を4倍にしても、MDE は半分にしかならない。</figcaption>
 </figure>
 
-見積もりが MDE を下回る施策をそのまま実験すると、「有意な差なし」で終わる可能性が高い。この結果からは、効果がないのか、効果はあるのに検出できなかったのかを区別できない。実験を始める前に、次のどれを選ぶかを決めておく。
+見積もりが MDE を下回る施策をそのまま実験すると、「有意な差なし」で終わる可能性が高い。この結果からは、効果がないのか、効果はあるのに検出できなかったのかを区別できない。実験を始める前に、次のどちらを選ぶかを決めておく。
 
 - 期間を延ばすか、施策に割り当てる割合を増やして、サンプル数を確保する。
-- 次の節で述べるように、施策が届く検索だけを比べる。
 - 実験せずに見送る。見積もりが目標に対して小さい施策は、検出できたとしても優先度が低い。
 
 効果の見積もりは、施策を選ぶときだけでなく、実験が成立するかどうかを判定するときにも使える。見積もりの作り方は、[課題の大きさを測る記事](/blog/ja/problem-first-solution/)で扱った。
-
-### 施策が届く検索だけを比べる
-
-A の施策で結果が変わるのは、現行のシステムで0件になる検索だけで、検索全体の4%にあたる。残りの96%は両方の群で同じ結果を返す。この96%は群の間の差を生まず、ばらつきだけを増やす。
-
-分析の対象を、施策が届く検索に絞ると、差を検出しやすくなる。0件の検索は、対照群では購入に至らないので CVR は0%になる。施策群では、半分で結果が出て、その3.0%が購入に至るという仮定から、CVR は0.5 × 3.0% = 1.5%になる。同じ有意水準と検出力でこの差を検出するには、0件の検索が1群あたり約500件あれば足りる。検索全体に直すと約1.3万件で、全体を比べる場合の約100分の1で済む。
-
-絞り込むには、施策群の検索についても「現行のシステムなら0件だったか」を判定できなければならない。そのために、施策群でも現行のシステムの結果件数をログに残しておく。
-
-絞り込んで差を検出できても、KPI 全体への効果は0.06pt のままで変わらない。課題が小さいという判断は、検出できるかどうかとは別に残る。
 
 ## ランダム化の単位を決める
 
@@ -119,20 +105,9 @@ A と B を割り当てる単位には、ユーザー、セッション、検索
 
 割り当ての単位と集計の単位はそろえる。ユーザー単位で割り当てて検索単位の CVR を集計すると、同じユーザーの検索どうしは独立ではないので、上の式で計算した分散は実際より小さくなる。その結果、偶然の差を有意と判定しやすくなる。単位が異なる場合は、デルタ法やブートストラップで分散を計算する。
 
-前の章の表は、検索単位で割り当てた場合の件数を示している。ユーザー単位で割り当てるなら、ユーザーごとの値の分散を使って計算し直す。
-
 ### 群どうしが影響し合う場合
 
-A/B テストは、あるユーザーへの割り当てが、ほかのユーザーの結果に影響しないことを前提にしている。在庫や供給を利用者どうしで分け合うサービスでは、この前提が崩れる。
-
-宿泊予約のマーケットプレイスで、施策群の利用者の予約が増えたとする。同じ物件は対照群の利用者からは予約できなくなり、対照群の予約は減る。群の間の差には、施策群の増加と対照群の減少の両方が含まれ、効果は実際より大きく見える。
-
-Holtz らは Airbnb で、ユーザー単位の割り当てと、クラスタ単位の割り当てを同時に実施して比べた。ユーザー単位の割り当てで推定した効果のうち、32.6%は群どうしの影響による偏りだった。
-
-対策には次の2つがある。
-
-- クラスタ単位の割り当てでは、互いに影響しやすい単位をひとまとめにして割り当てる。Airbnb の実験では、似た物件をクラスタにまとめている。偏りは減るが、単位の数が減るので検出力は下がる。
-- スイッチバックでは、地域と時間帯の組を単位にして、施策のありとなしを切り替える。DoorDash は、配達員への注文の割り当て方を比べるのにこの方法を使っている。同じ地域の配達員を2つの群に分けると、互いの結果に影響してしまう。スイッチバックでは、時間帯をまたいで残る効果や、利用者が慣れていく過程は測れない。
+A/B テストは、あるユーザーへの割り当てが、ほかのユーザーの結果に影響しないことを前提にしている。宿泊予約や配達のように、在庫や供給を利用者どうしで分け合うサービスでは、この前提が崩れる。施策群の予約が増えると、同じ物件を対照群が予約できなくなり、効果は実際より大きく見える。この場合は、互いに影響しやすい単位をまとめて割り当てるクラスタ単位の割り当てや、地域と時間帯の組ごとに施策の有無を切り替えるスイッチバックを使う。
 
 ### ランキングの比較にはインターリービングを使える
 
@@ -143,8 +118,8 @@ Netflix は、同じ検出力を得るのに必要なユーザー数が、A/B �
 インターリービングで分かるのは、どちらの結果が選ばれやすいかに限られる。購入額や継続率のような KPI は測れない。Netflix は、多くの候補をインターリービングで絞り込み、残った候補だけを A/B テストにかけている。オフラインの評価で良くなったランキングが、実際の利用者にも選ばれるかどうかを、少ないトラフィックで確かめる用途にも使える。
 
 <figure>
-<svg viewBox="0 0 720 246" role="img" aria-label="ユーザー単位の割り当て、スイッチバック、インターリービングの違い" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="120.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">ユーザー単位の割り当て</text><rect x="12" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="120.0" y="202" font-size="12" fill="#636363" text-anchor="middle">ユーザーごとに A か B を割り当てる</text><text x="360.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">スイッチバック</text><rect x="252" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="360.0" y="202" font-size="12" fill="#636363" text-anchor="middle">地域と時間帯の組ごとに切り替える</text><text x="600.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">インターリービング</text><rect x="492" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="600.0" y="202" font-size="12" fill="#636363" text-anchor="middle">1つのリストに A と B の結果を混ぜる</text><circle cx="45" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="45" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="45" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="75" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="105" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="135" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="286" y="69" font-size="11.5" fill="#636363" text-anchor="end">地域1</text><rect x="292" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="52" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="52" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="286" y="99" font-size="11.5" fill="#636363" text-anchor="end">地域2</text><rect x="292" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="82" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="82" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="286" y="129" font-size="11.5" fill="#636363" text-anchor="end">地域3</text><rect x="292" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="319" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="346" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="373" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><rect x="400" y="112" width="27" height="26" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><rect x="427" y="112" width="27" height="26" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><line x1="292" y1="150" x2="452" y2="150" stroke="#1c1c1c" stroke-width="1"/><path d="M450 146 L458 150 L450 154 Z" fill="#1c1c1c"/><text x="373" y="168" font-size="11.5" fill="#636363" text-anchor="middle">時間帯</text><text x="526" y="56.0" font-size="11.5" fill="#636363" text-anchor="end">1位</text><rect x="534" y="42.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="55.5" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><text x="526" y="78.5" font-size="11.5" fill="#636363" text-anchor="end">2位</text><rect x="534" y="64.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="78.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="526" y="101.0" font-size="11.5" fill="#636363" text-anchor="end">3位</text><rect x="534" y="87.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="100.5" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><text x="526" y="123.5" font-size="11.5" fill="#636363" text-anchor="end">4位</text><rect x="534" y="109.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="123.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="526" y="146.0" font-size="11.5" fill="#636363" text-anchor="end">5位</text><rect x="534" y="132.0" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="145.5" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="526" y="168.5" font-size="11.5" fill="#636363" text-anchor="end">6位</text><rect x="534" y="154.5" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="609" y="168.0" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><rect x="270" y="222" width="14" height="14" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><text x="290" y="234" font-size="12.5" fill="#1c1c1c">A（現行）</text><rect x="372" y="222" width="14" height="14" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="392" y="234" font-size="12.5" fill="#1c1c1c">B（施策）</text></svg>
-<figcaption>割り当て方の違い。スイッチバックは地域と時間帯の組に、インターリービングはリストの中の順位に A と B を割り当てる。</figcaption>
+<svg viewBox="0 0 720 246" role="img" aria-label="ユーザー単位の割り当てとインターリービングの違い" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="240.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">ユーザー単位の割り当て</text><rect x="132" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="240.0" y="202" font-size="12" fill="#636363" text-anchor="middle">ユーザーごとに A か B を割り当てる</text><text x="480.0" y="20" font-size="14" fill="#1c1c1c" text-anchor="middle" font-weight="600">インターリービング</text><rect x="372" y="32" width="216" height="150" fill="#f5f5f3" stroke="#b8b8b8" stroke-width="1"/><text x="480.0" y="202" font-size="12" fill="#636363" text-anchor="middle">1つのリストに A と B の結果を混ぜる</text><circle cx="165" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="62" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="62" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="107" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="107" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="165" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="195" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="225" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="255" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="285" cy="152" r="10" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><circle cx="315" cy="152" r="10" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="406" y="56.0" font-size="11.5" fill="#636363" text-anchor="end">1位</text><rect x="414" y="42.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="55.5" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><text x="406" y="78.5" font-size="11.5" fill="#636363" text-anchor="end">2位</text><rect x="414" y="64.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="78.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="406" y="101.0" font-size="11.5" fill="#636363" text-anchor="end">3位</text><rect x="414" y="87.0" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="100.5" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><text x="406" y="123.5" font-size="11.5" fill="#636363" text-anchor="end">4位</text><rect x="414" y="109.5" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="123.0" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="406" y="146.0" font-size="11.5" fill="#636363" text-anchor="end">5位</text><rect x="414" y="132.0" width="150" height="18" fill="#ffffff" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="145.5" font-size="11.5" fill="#1c1c1c" text-anchor="middle">A の結果</text><text x="406" y="168.5" font-size="11.5" fill="#636363" text-anchor="end">6位</text><rect x="414" y="154.5" width="150" height="18" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1"/><text x="489" y="168.0" font-size="11.5" fill="#ffffff" text-anchor="middle">B の結果</text><rect x="270" y="222" width="14" height="14" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.2"/><text x="290" y="234" font-size="12.5" fill="#1c1c1c">A（現行）</text><rect x="372" y="222" width="14" height="14" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="1.2"/><text x="392" y="234" font-size="12.5" fill="#1c1c1c">B（施策）</text></svg>
+<figcaption>割り当て方の違い。インターリービングは、リストの中の順位に A と B を割り当てる。</figcaption>
 </figure>
 
 ## 期間と停止条件を決める
@@ -202,15 +177,13 @@ A/A テストでは、次の3つを確かめる。
 - 有意になる割合が有意水準と合っているか。A/A テストを繰り返すと、有意になるのは約5%のはずで、これより多ければ分散を実際より小さく見積もっている。割り当ての単位と集計の単位がそろっていない場合に起きやすい。
 - 指標の分散がどれだけあるか。必要なサンプル数の式に入れる $$\sigma^2$$ を、実際のデータから求められる。
 
-Kohavi らは、過去のデータを何通りにも分け直して A/A テストを繰り返し、p 値が偏りなく分布するかを確かめる方法を紹介している。実際のトラフィックを使わずに、集計の仕組みを点検できる。
-
 ### 実験ごとに割り当ての比率を確かめる
 
 A/A テストで仕組みを確かめたあとでも、個々の実験で比率がずれることがある。半分ずつ割り当てたのに、集計に残った件数が半分ずつになっていない状態を、サンプル比率の不一致（SRM）と呼ぶ。
 
 5万件ずつになる設定で、50,500件と49,500件が残ったとする。差は1%しかないが、カイ二乗検定の p 値は約0.002で、偶然とは考えにくい。片方の群から、特定の利用者や特定の状況のデータが抜けている可能性が高い。片方の群だけで起きるエラー、リダイレクトによる離脱、ボットを除く処理の偏りなどが原因になる。
 
-SRM が見つかった実験では、残ったデータが2つの群で同じ条件になっていないので、指標の差を判断に使わない。先に原因を調べる。Fabijan らによると、Microsoft では A/B テストの約6%で SRM が見つかっている。
+SRM が見つかった実験では、残ったデータが2つの群で同じ条件になっていないので、指標の差を判断に使わずに先に原因を調べる。
 
 ## 実験を始める前に書いておく項目
 
@@ -225,18 +198,38 @@ SRM が見つかった実験では、残ったデータが2つの群で同じ条
 | 期間 | 1週間の倍数の日数。重なるセールや販促の有無 |
 | 停止条件 | 判定する時点。途中で止める場合は、使う検定 |
 | 監視指標 | 悪化を許容する幅と、実験を止める基準 |
-| 点検 | A/A テストの結果。SRM の検定。施策が届いた割合 |
+| 点検 | A/A テストの結果。SRM の検定 |
 | 結果ごとの判断 | どの結果なら公開するか、見送るか、追加で調べるか |
+
+---
+
+<span id="note-1"></span>1\. 係数の16には、有意水準5%（両側）に対応する1.96と、検出力80%に対応する0.84から計算した $$2 \times (1.96 + 0.84)^2 \approx 15.7$$ を丸めた値を使っている。条件を変えると係数も変わり、検出力を90%にすると約21、片側検定にすると約12.4になる。割合の指標では、2つの群の分散を別々に計算して足す式や、2つの群をまとめた割合から分散を計算する式も使われる。どの式を使うかで結果は少し変わるが、必要なサンプル数の桁は変わらない。サンプル数を計算するツールの結果がこの式と一致しない場合は、この違いが原因になっていることが多い。 <a href="#note-ref-1">↩</a>
+
+<span id="note-2"></span>2\. 1件の検索の結果を、購入ありなら1、購入なしなら0で表すと、分散は次のように求まる。
+
+| 結果 | 値 | 確率 |
+| --- | --- | --- |
+| 購入あり | 1 | $$p$$ |
+| 購入なし | 0 | $$1-p$$ |
+
+平均は、値に確率を掛けて足して求める。
+
+$$
+1 \times p + 0 \times (1-p) = p
+$$
+
+平均からのずれは、購入ありで $$1-p$$、購入なしで $$-p$$ になる。分散は、ずれの2乗に確率を掛けて足して求める。
+
+$$
+(1-p)^2 \times p + (-p)^2 \times (1-p) = p(1-p)
+$$
+
+CVR が3.0%なら、平均は0.03、分散は0.03 × 0.97 = 0.0291になる。 <a href="#note-ref-2">↩</a>
 
 ## 参考
 
 - Kohavi, R., Tang, D., & Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. *Cambridge University Press*.
 - Deng, A., Knoblich, U., & Lu, J. (2018). Applying the Delta Method in Metric Analytics: A Practical Guide with Novel Ideas. *KDD 2018*.
-- Holtz, D., et al. (2025). Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-Experiment on Airbnb. *Management Science*.
-- Kastelman, D., & Ramesh, R. (2018). Switchback Tests and Randomized Experimentation Under Network Effects at DoorDash. *DoorDash Engineering Blog*.
 - Netflix Technology Blog (2017). Innovating Faster on Personalization Algorithms at Netflix Using Interleaving.
 - Johari, R., Koomen, P., Pekelis, L., & Walsh, D. (2017). Peeking at A/B Tests: Why It Matters, and What to Do About It. *KDD 2017*.
-- Kohavi, R., et al. (2009). Online Experimentation at Microsoft.
-- Bernardi, L., Mavridis, T., & Estevez, P. (2019). 150 Successful Machine Learning Models: 6 Lessons Learned at Booking.com. *KDD 2019*.
 - Armitage, P., McPherson, C. K., & Rowe, B. C. (1969). Repeated Significance Tests on Accumulating Data. *Journal of the Royal Statistical Society, Series A*, 132(2), 235–244.
-- Fabijan, A., et al. (2019). Diagnosing Sample Ratio Mismatch in Online Controlled Experiments: A Taxonomy and Rules of Thumb for Practitioners. *KDD 2019*.
