@@ -41,7 +41,7 @@ On site, check the following.
 - Measure the current value of the business KPI. Often it is not being measured, in which case the work starts with building the measurement.
 - Derive the target from the customer's business plan. Write "from 40 minutes per case to 28" and not "as fast as possible."
 
-Starting from "build something with an LLM" without a business KPI means development goes ahead without knowing whether the problem is large enough. That issue is covered in [Size the Problem Before Choosing a Solution](/blog/en/problem-first-solution/).
+Starting from "build something with an LLM" without a business KPI means development goes ahead without knowing whether the problem is large enough. That issue is covered in [The Trap of Solution-Driven Problem Solving](/blog/en/problem-first-solution/).
 
 ## Break down the KPI and choose targets by share and feasibility
 

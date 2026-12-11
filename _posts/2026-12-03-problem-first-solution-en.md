@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Size the Problem Before Choosing a Solution: Examples from KPI Improvement and Workload Reduction"
-description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using online KPI improvement and workload reduction as examples, this article goes through how to break down the KPI, identify the problem, and estimate the effect before choosing a solution."
+title: "The Trap of Solution-Driven Problem Solving: What Happens When You Build Before Understanding How Your KPI Is Structured"
+description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using automated invoice reading as the example, this article goes through how to break down the KPI, identify the problem, and estimate the effect before choosing a solution."
 date: 2026-12-03 12:00:00
 lang: en
 ref: problem-first-solution
@@ -10,54 +10,83 @@ translation: /ja/problem-first-solution/
 translation_label: "日本語"
 ---
 
-Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." In some cases the KPI to improve has not been decided. In others the KPI is decided, and building starts without a quantitative estimate of how far the solution can move it. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. If the problem is small, the finished solution does not deliver enough business result.
+Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. This article calls that way of working solution-driven problem solving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all.
 
-This article goes through a way of working that starts from the problem and leads to a business result. Break down the KPI and identify the problem first, define how far the KPI will move if that problem is solved, and only then think about solutions. Two examples, online KPI improvement and workload reduction, show how to measure the size of a problem and how to estimate the effect.
+This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples use automated invoice reading.
 
-## Why solution-first work rarely pays off
+## Example: invoice reading where the correction rate did not fall
 
-Several studies report that work started from a solution tends not to produce results.
+The first example is a case where the KPI and the target were decided, and the measures were chosen without checking the causes.
 
-- A RAND study (Ryseff et al., 2024) interviewed 65 people with experience in AI projects and sorted out the causes of failure. The most common cause was that the project went ahead with the problem misunderstood or poorly communicated. Another cause on the list is that attention goes to using the latest technology more than to solving a real problem for users.
-- According to a report from MIT's NANDA project (2025), 95% of generative AI pilots have not produced an effect large enough to show up in the P&L.
-- Microsoft reports that of the ideas it evaluated with controlled experiments, fewer than one third improved the metric they were meant to improve.
+An accounting team reads invoices from vendors with an LLM and registers them in the accounting system. An agent checks each reading result and corrects it when something is wrong. The share of results that get corrected, the correction rate, was 30%, and the target was 15%. The numbers are made up for illustration.
 
-The third number shows that the feeling of "this should work" before building is not reliable. Solution-first work starts with nothing more than that feeling.
+The team assumed that many corrections meant low reading accuracy. It switched models, revised the prompt, and raised accuracy on the evaluation set from 92% to 96%. Three months later the correction rate was still 28%.
+
+Nobody had counted why agents made corrections. The system keeps only the values before and after a correction, not the reason. When the team read 200 corrected results with the agents and sorted them, the breakdown was as follows.
+
+| Cause of correction | Example | Share of corrections | Part of the correction rate |
+| --- | --- | --- | --- |
+| Mismatch with the vendor master | The invoice says "Yamada Trading Co., Ltd." and the internal record says "Yamada Trading" | 40% | 12pt |
+| Errors or omissions in the invoice itself | The total does not add up, or the invoice number is missing | 20% | 6pt |
+| Model reading errors | An "8" read as a "3" | 15% | 4.5pt |
+| Applying internal rules | The agent re-enters the account or the tax category | 15% | 4.5pt |
+| Could not be determined | The reason cannot be told from the record | 10% | 3pt |
+
+<figure>
+<svg viewBox="0 0 720 196" role="img" aria-label="Breakdown of causes for 200 corrected results" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="250" y="31" text-anchor="end" font-size="13" fill="#1c1c1c">Mismatch with the vendor master</text><rect x="262" y="14" width="360" height="24" fill="#9a9a9a"/><text x="632" y="31" font-size="13" fill="#1c1c1c">40%</text><text x="250" y="67" text-anchor="end" font-size="13" fill="#1c1c1c">Errors in the invoice itself</text><rect x="262" y="50" width="180" height="24" fill="#9a9a9a"/><text x="452" y="67" font-size="13" fill="#1c1c1c">20%</text><text x="250" y="103" text-anchor="end" font-size="13" fill="#1c1c1c">Model reading errors</text><rect x="262" y="86" width="135" height="24" fill="#1c1c1c"/><text x="407" y="103" font-size="13" fill="#1c1c1c">15%</text><text x="250" y="139" text-anchor="end" font-size="13" fill="#1c1c1c">Applying internal rules</text><rect x="262" y="122" width="135" height="24" fill="#9a9a9a"/><text x="407" y="139" font-size="13" fill="#1c1c1c">15%</text><text x="250" y="175" text-anchor="end" font-size="13" fill="#1c1c1c">Could not be determined</text><rect x="262" y="158" width="90" height="24" fill="#9a9a9a"/><text x="362" y="175" font-size="13" fill="#1c1c1c">10%</text></svg>
+<figcaption>Breakdown of causes for 200 corrected results. Black marks the cause the first project was aimed at.</figcaption>
+</figure>
+
+Model reading errors were 15% of corrections, which is only 4.5pt of the correction rate. Removing all of them would bring the rate down to 25.5% at best.
+
+The largest cause was a mismatch with the vendor master, the list of vendors registered internally. The company name was read correctly, but it was written differently from the registered one, so the agent reselected it. Causes other than reading errors do not go down when reading accuracy goes up.
+
+The breakdown stayed unknown partly because sorting takes effort. Some cases have overlapping causes, some are sorted differently depending on who reads them, and 10% could not be determined. While sorting was put off, measures kept being added without the causes being checked.
+
+## Example: the problem being solved did not exist
+
+Sometimes the problem is not small but absent. The same accounting team built a tool to prevent duplicate payment of invoices. The numbers here are made up as well.
+
+A vendor sometimes sends the same invoice twice, for example by both email and post, or as a resend. Processing both means paying the same amount twice. To prevent this, the team built an LLM tool that compares each incoming invoice with past invoices and raises a warning when it finds the same one. In the PoC, it found 95% of the duplicates deliberately mixed into past data.
+
+After launch, the tool did not raise a single warning in a month.
+
+It turned out that the accounting system already had a function to prevent duplicates. The same invoice number from the same vendor is rejected at registration. A rejected invoice leaves no record, so nobody could see how many duplicate payments were being prevented.
+
+Counting how many duplicate payments had actually happened in the past year would have shown the answer was zero. What the PoC checked was whether the tool can find duplicates, not whether duplicates were getting through in production.
+
+## What solution-first work has in common
+
+The two examples have one thing in common: the measure was chosen first, and the size of the problem was learned afterwards. Work done this way tends not to produce results. A RAND study (Ryseff et al., 2024) interviewed 65 people with experience in AI projects and sorted out the causes of failure. The most common cause was that the project went ahead with the problem misunderstood or poorly communicated. Another cause on the list is that attention goes to using the latest technology more than to solving a real problem for users.
 
 <figure>
 <svg viewBox="0 0 720 200" role="img" aria-label="Solution-first and problem-first compared" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="10" y="28" font-size="14" font-weight="600" fill="#1c1c1c">Solution-first</text><rect x="10" y="40" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="90" y="68" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Pick a solution</text><line x1="173" y1="63" x2="182" y2="63" stroke="#1c1c1c" stroke-width="1"/><path d="M181 59 L187 63 L181 67 Z" fill="#1c1c1c"/><rect x="190" y="40" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="270" y="68" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Find a place to use it</text><line x1="353" y1="63" x2="362" y2="63" stroke="#1c1c1c" stroke-width="1"/><path d="M361 59 L367 63 L361 67 Z" fill="#1c1c1c"/><rect x="370" y="40" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="450" y="68" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Build it</text><line x1="533" y1="63" x2="542" y2="63" stroke="#1c1c1c" stroke-width="1"/><path d="M541 59 L547 63 L541 67 Z" fill="#1c1c1c"/><rect x="550" y="40" width="160" height="46" fill="none" stroke="#636363" stroke-width="1" stroke-dasharray="4 3"/><text x="630" y="68" text-anchor="middle" font-size="12.5" fill="#636363">No business result</text><text x="10" y="128" font-size="14" font-weight="600" fill="#1c1c1c">Problem-first</text><rect x="10" y="140" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="90" y="168" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Identify the problem</text><line x1="173" y1="163" x2="182" y2="163" stroke="#1c1c1c" stroke-width="1"/><path d="M181 159 L187 163 L181 167 Z" fill="#1c1c1c"/><rect x="190" y="140" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="270" y="168" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Define the KPI change</text><line x1="353" y1="163" x2="362" y2="163" stroke="#1c1c1c" stroke-width="1"/><path d="M361 159 L367 163 L361 167 Z" fill="#1c1c1c"/><rect x="370" y="140" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="450" y="168" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Choose a solution</text><line x1="533" y1="163" x2="542" y2="163" stroke="#1c1c1c" stroke-width="1"/><path d="M541 159 L547 163 L541 167 Z" fill="#1c1c1c"/><rect x="550" y="140" width="160" height="46" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><text x="630" y="168" text-anchor="middle" font-size="12.5" fill="#1c1c1c">Build, then compare</text></svg>
 <figcaption>Solution-first and problem-first compared. In problem-first work, the problem to solve and how far the KPI will move are settled before any solution is considered.</figcaption>
 </figure>
 
-Solution-first work has four problems.
+Solution-first work has three problems.
 
 ### The problem is looked for afterwards
 
 When the solution is fixed first, the discussion starts from "where can we use this?" What gets chosen is a place where the solution does well, which is not necessarily a place with a large effect on the KPI.
 
-AI agents can carry out multi-step procedures on their own, so automating internal application procedures is an easy idea to come up with. How many of those applications come in each month, and how much time they take, has nothing to do with what AI agents are good at.
+In the second example, the target was chosen because detecting duplicates was something an LLM could do. How many duplicate payments were actually happening was looked into for the first time after launch.
 
 ### Feasibility gets checked before the size of the problem
 
-Validation in solution-first work starts from "can we build it?" and "is it accurate enough?" When a proof of concept reaches 90% accuracy, the project looks like it is going well.
+Validation in solution-first work starts from "can we build it?" and "is it accurate enough?" When a proof of concept shows high accuracy, the project looks like it is going well. The 96% accuracy in the first example and the 95% detection rate in the second were both numbers showing that the solution works.
 
-A proof of concept checks whether the solution works. It does not check what share of the KPI the problem accounts for. Budget is approved once feasibility is shown, and the size of the problem may never be measured.
-
-### Results get measured by the performance of the solution
-
-If nobody has defined how far the KPI should move, the only numbers left for evaluation are those of the solution itself. Results are reported as accuracy, response time, or number of uses.
-
-These numbers show that the solution is running. They do not show a business result. The same thing happens in projects where the KPI is decided, if the link between the solution's performance and the KPI has not been checked.
+A proof of concept checks whether the solution works. It does not check what share of the KPI the problem accounts for. When the proof of concept goes well, development simply starts. The project reaches launch without anyone having measured the size of the problem.
 
 ### There is no basis for stopping
 
 Without an estimate made before starting, there is nothing to compare the outcome with. When the KPI does not move, it is impossible to tell whether the expectation was wrong or the solution just needs more work.
 
-So the work continues on the assumption that higher accuracy will eventually pay off. As a later section shows, when the problem is small, no amount of improvement in the solution moves the KPI.
+So the work continues on the assumption that higher accuracy will eventually pay off. In the first example, accuracy improvements went on for three months while the correction rate did not move. As the next section shows, when the problem is small, no amount of improvement in the solution moves the KPI.
 
 ## The size of the problem caps the effect
 
-A problem is identified with numbers by breaking down the KPI. "Click rate is low" does not say how large it is. "46% of searches end without a single click even though results were shown" does, and it fixes what share of the whole KPI the problem accounts for.
+A problem is identified with numbers by breaking down the KPI. "Reading accuracy is low" does not say how large it is. "15% of corrections are caused by model reading errors" does, and it fixes what share of the whole KPI the problem accounts for. Since that is 15% of a 30% correction rate, it is 4.5pt of the rate.
 
 That share is the size of the problem. How much a solution improves the KPI can be estimated with the product below.
 
@@ -65,7 +94,7 @@ $$
 \text{KPI improvement} = p \times s
 $$
 
-$$p$$ is the share of the whole KPI that the problem accounts for, and $$s$$ is the share of that problem the solution can remove. $$s$$ is at most 1, so the KPI improvement never exceeds $$p$$. Removing a problem that accounts for 5% of the whole improves the KPI by 5% at most.
+$$p$$ is the share of the whole KPI that the problem accounts for, and $$s$$ is the share of that problem the solution can remove. $$s$$ is at most 1, so the KPI improvement never exceeds $$p$$. Removing a problem that accounts for 5% of the whole improves the KPI by 5% at most. If the problem does not exist, $$p$$ is 0, and the improvement is 0 no matter how high $$s$$ is.
 
 This has the same form as Amdahl's law in parallel computing. However much one part of a program is sped up, the overall speedup is capped by the share of time that part takes.
 
@@ -73,75 +102,36 @@ Making the solution better changes only $$s$$. $$p$$ is fixed the moment the pro
 
 Measuring $$p$$ requires both the problem and the KPI to be decided. In solution-first work, development tends to start with one of the two missing.
 
-## Improving an online KPI
+## Redoing the invoice example from the breakdown of causes
 
-Take search on an e-commerce site. The KPI to improve is conversion rate per search, and the target is to raise it from 3.0% to 3.3%. The numbers below are made up for illustration.
+Now redo the same case starting from the problem. Bringing the correction rate from 30% to 15% means removing 15pt. For each cause, multiply its part of the correction rate by the share that can be removed to estimate the effect.
 
-Start by breaking down the conversion rate. Split searches by state and measure the share of each.
+| Cause | Part of the correction rate | Means | Assumed share removed | Estimated reduction |
+| --- | --- | --- | --- | --- |
+| Mismatch with the vendor master | 12pt | Match names while absorbing differences in how they are written | 80% | 9.6pt |
+| Errors or omissions in the invoice itself | 6pt | Tell the vendors with frequent errors what format is required | 30% | 1.8pt |
+| Applying internal rules | 4.5pt | Default to the account and tax category used last time for each vendor | 60% | 2.7pt |
+| Model reading errors | 4.5pt | Improve the model and the prompt (already done) | 50% | 2.3pt |
 
-| State of the search | Share of searches | Conversion rate within it |
-| --- | --- | --- |
-| No results | 4% | 0% |
-| Results shown, no click | 46% | 0% |
-| At least one click | 50% | 6.0% |
+The four together come to about 16pt, which brings the correction rate from 30% to about 14% and reaches the target. More than half of the reduction comes from matching against the master. Model improvement, which has already been done, accounts for a little over 2pt.
 
-The overall conversion rate is 50% × 6.0% = 3.0%.
+Errors in the invoice itself cannot be reduced on the reading side. Count only the part that goes down by working with vendors, and treat the rest as necessary checking, separate from the target.
 
-Suppose there are two candidate solutions.
+The estimate depends on the assumptions. If the share removed is half of what was assumed, the correction rate stops at 22%. Before development, check the shares with a small trial, such as applying the matching logic to the 200 corrected results.
 
-- A: correct spelling variants to reduce searches with no results.
-- B: improve ranking to reduce searches with no click.
+The breakdown of causes can be measured in these steps.
 
-<figure>
-<svg viewBox="0 0 720 160" role="img" aria-label="Share of each search state and the range each solution covers" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><rect x="10" y="44" width="28" height="40" fill="#1c1c1c"/><rect x="38" y="44" width="322" height="40" fill="#d4d4d4"/><rect x="360" y="44" width="350" height="40" fill="#f5f5f3" stroke="#1c1c1c" stroke-width="1"/><rect x="10" y="44" width="700" height="40" fill="none" stroke="#1c1c1c" stroke-width="1"/><text x="10" y="32" font-size="13" fill="#1c1c1c">No results   4%</text><text x="199" y="69" text-anchor="middle" font-size="13" fill="#1c1c1c">Results shown, no click   46%</text><text x="535" y="69" text-anchor="middle" font-size="13" fill="#1c1c1c">At least one click   50%</text><line x1="38" y1="100" x2="360" y2="100" stroke="#1c1c1c" stroke-width="2"/><text x="199" y="121" text-anchor="middle" font-size="13" fill="#1c1c1c">B: Better ranking   estimate +0.28pt</text><line x1="10" y1="100" x2="34" y2="100" stroke="#1c1c1c" stroke-width="2"/><line x1="22" y1="100" x2="22" y2="136" stroke="#1c1c1c" stroke-width="1"/><text x="30" y="148" font-size="13" fill="#1c1c1c">A: Spelling correction   estimate +0.06pt</text></svg>
-<figcaption>Share of each search state and the range each solution covers.</figcaption>
-</figure>
+- Take about 200 corrected results at random. With 200, the share of each cause is known to within about ±7pt.
+- Read them one by one with the agents. Do not fix the categories in advance. Read about 50, then create them.
+- Assign a case with overlapping causes to the cause that occurred first in the flow of processing.
+- Have two people sort separately, and revise the category definitions where they disagree.
+- Add a choice of reasons to the correction screen so that the reason is recorded from then on.
 
-The improvement in conversion rate is estimated as the product of three numbers: the share of searches covered, the share of those that get fixed, and the rate at which the fixed searches convert.
-
-A covers only 4% of searches. Assume half of the no-result searches start returning results, and those searches convert at the overall average of 3.0%. The improvement is 4% × 0.5 × 3.0% = 0.06pt. Even fixing every no-result search gives 0.12pt, short of the 0.3pt target.
-
-B covers 46% of searches. Assume one in ten of them starts getting a click, and those convert at 6.0% like other clicked searches. The improvement is 46% × 0.1 × 6.0% = 0.28pt.
-
-Spelling correction is easy to implement, and the fixed results are easy to see. Even so, B is the one that can reach the target, and the problem A addresses is too small. That judgment is not possible without measuring the share of each state. Even with the KPI and the target decided, choosing from the solution side tends to lead to A.
-
-Having the estimate first also makes the A/B test easier to interpret. If B delivers 0.05pt, either the assumption that one in ten gets a click or the assumption that 6.0% of them convert was wrong. Breaking down an online KPI is covered in more detail in [the previous article](/blog/en/offline-metrics-business-kpi/).
-
-## Reducing workload
-
-Workload reduction follows the same thinking. Take an accounting team that handles expense claims. The KPI to improve is monthly hours, and the target is to cut 20% from 800 hours. The numbers are made up here as well.
-
-Solution-first work tends to start from an idea like "automate claim intake with an AI agent." Accepting a claim through chat and checking its contents suits an AI agent, and a demo is easy to build. Measuring the hours per task, however, gave the following.
-
-<figure>
-<svg viewBox="0 0 720 196" role="img" aria-label="Monthly hours by task" style="display:block;width:100%;height:auto;font-family:'Helvetica Neue',Arial,'Hiragino Sans','Yu Gothic',sans-serif"><text x="222" y="31" text-anchor="end" font-size="12.5" fill="#1c1c1c">Intake and format check</text><rect x="234" y="14" width="40" height="24" fill="#1c1c1c"/><text x="284" y="31" font-size="12.5" fill="#1c1c1c">40 hours (5%)</text><text x="222" y="67" text-anchor="end" font-size="12.5" fill="#1c1c1c">Matching receipts to statements</text><rect x="234" y="50" width="320" height="24" fill="#9a9a9a"/><text x="564" y="67" font-size="12.5" fill="#1c1c1c">320 hours (40%)</text><text x="222" y="103" text-anchor="end" font-size="12.5" fill="#1c1c1c">Handling returned claims</text><rect x="234" y="86" width="240" height="24" fill="#9a9a9a"/><text x="484" y="103" font-size="12.5" fill="#1c1c1c">240 hours (30%)</text><text x="222" y="139" text-anchor="end" font-size="12.5" fill="#1c1c1c">Payment processing</text><rect x="234" y="122" width="120" height="24" fill="#9a9a9a"/><text x="364" y="139" font-size="12.5" fill="#1c1c1c">120 hours (15%)</text><text x="222" y="175" text-anchor="end" font-size="12.5" fill="#1c1c1c">Monthly summary and reporting</text><rect x="234" y="158" width="80" height="24" fill="#9a9a9a"/><text x="324" y="175" font-size="12.5" fill="#1c1c1c">80 hours (10%)</text><line x1="234" y1="8" x2="234" y2="190" stroke="#1c1c1c" stroke-width="1"/></svg>
-<figcaption>Monthly hours by task. Black marks the task picked in the solution-first approach.</figcaption>
-</figure>
-
-| Task | Monthly hours | Share |
-| --- | --- | --- |
-| Intake and format check | 40 hours | 5% |
-| Matching receipts to statements | 320 hours | 40% |
-| Handling returned claims | 240 hours | 30% |
-| Payment processing | 120 hours | 15% |
-| Monthly summary and reporting | 80 hours | 10% |
-
-Intake and format check is only 5% of the total. Cutting it by 90% with an AI agent saves 36 hours, or 4.5% of the total. Automating intake completely still does not reach the 20% target.
-
-Most of the hours go to matching receipts to statements and to handling returned claims. If automatic matching against card statements cuts matching by 40%, that saves 128 hours. If input checks on the claim form cut returned claims by 30%, that saves 72 hours. Together that is 200 hours, or 25% of the total. Neither needs an AI agent.
-
-Choosing a solution without measuring the hours means building for a problem that does not exist, on the belief that "intake must be taking a lot of time."
-
-Hours can be measured in ways like these.
-
-- Have the people doing the work record time per task for one or two weeks.
-- Aggregate, from the expense system's logs, how long claims stay in each state.
-
-Do not rely on interviews with a few people alone. Tasks that stick in memory tend to be reported as taking longer than they do.
+Avoid deciding the breakdown from the agents' impressions alone. Corrections that stick in memory feel more frequent than they are.
 
 ## Steps for choosing a solution from the problem
 
-The approach is the same in the conversion rate example and the workload example. Break down the KPI and identify the problem with numbers first, then define how far the KPI will move if that problem is solved. Solutions come after that: estimate the effect of each candidate and choose one that reaches the target.
+To sum up the approach: break down the KPI and identify the problem with numbers first, then define how far the KPI will move if that problem is solved. Solutions come after that: estimate the effect of each candidate and choose one that reaches the target.
 
 The estimate is used again after the work is done. Comparing it with the outcome shows which assumption was wrong, and the next estimate gets better.
 
@@ -160,8 +150,4 @@ The estimate is used again after the work is done. Comparing it with the outcome
 ## References
 
 - Ryseff, J., De Bruhl, B. F., & Newberry, S. J. (2024). The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed. *RAND Corporation*, RR-A2680-1.
-- MIT NANDA (2025). The GenAI Divide: State of AI in Business 2025.
-- Kohavi, R., et al. (2009). Online Experimentation at Microsoft.
-- Kohavi, R., et al. (2013). Online Controlled Experiments at Large Scale. *KDD 2013*.
-- Shopify Engineering. Shopify's Data Guide to Opportunity Sizing.
 - Amdahl, G. M. (1967). Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities. *AFIPS Spring Joint Computer Conference*.
