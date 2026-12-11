@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Trap of Solution-Driven Problem Solving: What Happens When You Build Before Understanding How Your KPI Is Structured"
-description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using automated invoice reading as the example, this article goes through how to break down the KPI, identify the problem, and estimate the effect before choosing a solution."
+description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using invoice processing in an accounting team as the example, this article goes through how to break down the KPI, identify the problem, and estimate the effect before choosing a solution."
 date: 2026-12-03 12:00:00
 lang: en
 ref: problem-first-solution
@@ -10,9 +10,9 @@ translation: /ja/problem-first-solution/
 translation_label: "日本語"
 ---
 
-Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. This article calls that way of working solution-driven problem solving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all.
+Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. Call this way of working solution-driven problem solving.
 
-This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples use automated invoice reading.
+This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples come from invoice processing in an accounting team.
 
 ## Example: invoice reading where the correction rate did not fall
 
@@ -47,11 +47,13 @@ The breakdown stayed unknown partly because sorting takes effort. Some cases hav
 
 Sometimes the problem is not small but absent. The same accounting team built a tool to prevent duplicate payment of invoices. The numbers here are made up as well.
 
-A vendor sometimes sends the same invoice twice, for example by both email and post, or as a resend. Processing both means paying the same amount twice. To prevent this, the team built an LLM tool that compares each incoming invoice with past invoices and raises a warning when it finds the same one. In the PoC, it found 95% of the duplicates deliberately mixed into past data.
+A vendor sometimes sends the same invoice twice, for example by both email and post, or as a resend. Processing both means paying the same amount twice. A duplicate payment had actually happened a few years earlier, and everyone on the team remembered it. When the team was looking for the next use of the LLM after invoice reading, preventing duplicate payments came up as a candidate. So the team built an LLM tool that compares registered invoices with each other before payment and raises a warning when it finds the same one twice. In the PoC, it found 95% of the duplicates deliberately mixed into past data.
 
 After launch, the tool did not raise a single warning in a month.
 
-It turned out that the accounting system already had a function to prevent duplicates. The same invoice number from the same vendor is rejected at registration. A rejected invoice leaves no record, so nobody could see how many duplicate payments were being prevented.
+It turned out that a later update to the accounting system had made it prevent duplicates. The same invoice number from the same vendor is rejected at registration. Duplicates were never registered in the first place, so the invoices the tool compared did not contain any. A rejected invoice leaves no record, so nobody could see how many duplicate payments were being prevented.
+
+An oversight like this happens without anyone being careless. The update to the accounting system was handled by the IT department, and the accounting side had not been told about the duplicate check. In the planning meetings, the time went to discussing the means: how to detect duplicates and whether accuracy was sufficient. That duplicate payments were still happening was something everyone took for granted, and nobody was assigned to check it.
 
 Counting how many duplicate payments had actually happened in the past year would have shown the answer was zero. What the PoC checked was whether the tool can find duplicates, not whether duplicates were getting through in production.
 
@@ -86,9 +88,9 @@ So the work continues on the assumption that higher accuracy will eventually pay
 
 ## The size of the problem caps the effect
 
-A problem is identified with numbers by breaking down the KPI. "Reading accuracy is low" does not say how large it is. "15% of corrections are caused by model reading errors" does, and it fixes what share of the whole KPI the problem accounts for. Since that is 15% of a 30% correction rate, it is 4.5pt of the rate.
+A problem is identified with numbers by breaking down the KPI. "Reading accuracy is low" does not say how large it is. "15% of corrections are caused by model reading errors" does, and it fixes what share of the whole KPI the problem accounts for. That share is the size of the problem. Since it is 15% of a 30% correction rate, it is 4.5pt of the rate.
 
-That share is the size of the problem. How much a solution improves the KPI can be estimated with the product below.
+How much a solution improves the KPI can be estimated with the product below.
 
 $$
 \text{KPI improvement} = p \times s
@@ -119,7 +121,7 @@ Errors in the invoice itself cannot be reduced on the reading side. Count only t
 
 The estimate depends on the assumptions. If the share removed is half of what was assumed, the correction rate stops at 22%. Before development, check the shares with a small trial, such as applying the matching logic to the 200 corrected results.
 
-The breakdown of causes can be measured in these steps.
+The breakdown of causes that this estimate rests on can be measured in these steps.
 
 - Take about 200 corrected results at random. With 200, the share of each cause is known to within about ±7pt.
 - Read them one by one with the agents. Do not fix the categories in advance. Read about 50, then create them.
