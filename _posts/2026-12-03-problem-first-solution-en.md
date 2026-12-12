@@ -12,24 +12,26 @@ translation_label: "日本語"
 
 Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. Call this way of working solution-driven problem solving.
 
+The more complex the problem, the more likely this way of working is to fail. When the KPI has many components and their shares are hard to pin down, the risk of failure becomes extremely high.
+
 This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples come from invoice processing in an accounting team.
 
 ## Example: invoice reading where the correction rate did not fall
 
 The first example is a case where the KPI and the target were decided, and the measures were chosen without checking the causes.
 
-An accounting team reads invoices from vendors with an LLM and registers them in the accounting system. An agent checks each reading result and corrects it when something is wrong. The share of results that get corrected, the correction rate, was 30%, and the target was 15%. The numbers are made up for illustration.
+An accounting team reads invoices from vendors with an LLM and registers them in the accounting system. A clerk checks each reading result and corrects it when something is wrong. The share of results that get corrected, the correction rate, was 30%, and the target was 15%. The numbers are made up for illustration.
 
 The team assumed that many corrections meant low reading accuracy. It switched models, revised the prompt, and raised accuracy on the evaluation set from 92% to 96%. Three months later the correction rate was still 28%.
 
-Nobody had counted why agents made corrections. The system keeps only the values before and after a correction, not the reason. When the team read 200 corrected results with the agents and sorted them, the breakdown was as follows.
+Nobody had counted why clerks made corrections. The system keeps only the values before and after a correction, not the reason. When the team read 200 results corrected before the improvement work began, together with the clerks, and sorted them, the breakdown was as follows.
 
 | Cause of correction | Example | Share of corrections | Part of the correction rate |
 | --- | --- | --- | --- |
 | Mismatch with the vendor master | The invoice says "Yamada Trading Co., Ltd." and the internal record says "Yamada Trading" | 40% | 12pt |
 | Errors or omissions in the invoice itself | The total does not add up, or the invoice number is missing | 20% | 6pt |
 | Model reading errors | An "8" read as a "3" | 15% | 4.5pt |
-| Applying internal rules | The agent re-enters the account or the tax category | 15% | 4.5pt |
+| Applying internal rules | The clerk re-enters the account or the tax category | 15% | 4.5pt |
 | Could not be determined | The reason cannot be told from the record | 10% | 3pt |
 
 <figure>
@@ -39,7 +41,7 @@ Nobody had counted why agents made corrections. The system keeps only the values
 
 Model reading errors were 15% of corrections, which is only 4.5pt of the correction rate. Removing all of them would bring the rate down to 25.5% at best.
 
-The largest cause was a mismatch with the vendor master, the list of vendors registered internally. The company name was read correctly, but it was written differently from the registered one, so the agent reselected it. Causes other than reading errors do not go down when reading accuracy goes up.
+The largest cause was a mismatch with the vendor master, the list of vendors registered internally. The company name was read correctly, but it was written differently from the registered one, so the clerk reselected it. Causes other than reading errors do not go down when reading accuracy goes up.
 
 The breakdown stayed unknown partly because sorting takes effort. Some cases have overlapping causes, some are sorted differently depending on who reads them, and 10% could not be determined. While sorting was put off, measures kept being added without the causes being checked.
 
@@ -104,6 +106,16 @@ Making the solution better changes only $$s$$. $$p$$ is fixed the moment the pro
 
 Measuring $$p$$ requires both the problem and the KPI to be decided. In solution-first work, development tends to start with one of the two missing.
 
+## The more complex the problem, the more surely starting from measures fails
+
+When a problem has essentially one cause, starting from a measure does not go far wrong. $$p$$ is close to 1, and every measure points at the same cause.
+
+When a problem has many causes, $$p$$ for each cause becomes small. The invoice example had five causes, and even the largest was 40%. With ten causes, the average is 10%. A measure chosen without knowing the breakdown works on only one or two of them. Whether it hits the largest cause is a matter of luck, and even when it does, only part of the KPI moves.
+
+On top of that, the more causes a problem has, the harder the breakdown is to measure. More cases have overlapping causes, more cases are classified differently by different people, and more cannot be judged at all. Because measuring takes effort, it is put off, and in the meantime work starts from the measures that come to mind most easily. Those are measures for causes the technology at hand can deal with, which are not necessarily the large causes. In the invoice example, work started from reading accuracy because that was the cause that improving the model could deal with.
+
+So the problems that most need their structure understood are the ones where that step is most often skipped. Going into a complex problem from the measures carries an extremely high risk of failure. The more complex the problem, the less the effort of measuring the breakdown first can be skipped.
+
 ## Redoing the invoice example from the breakdown of causes
 
 Now redo the same case starting from the problem. Bringing the correction rate from 30% to 15% means removing 15pt. For each cause, multiply its part of the correction rate by the share that can be removed to estimate the effect.
@@ -124,12 +136,12 @@ The estimate depends on the assumptions. If the share removed is half of what wa
 The breakdown of causes that this estimate rests on can be measured in these steps.
 
 - Take about 200 corrected results at random. With 200, the share of each cause is known to within about ±7pt.
-- Read them one by one with the agents. Do not fix the categories in advance. Read about 50, then create them.
+- Read them one by one with the clerks. Do not fix the categories in advance. Read about 50, then create them.
 - Assign a case with overlapping causes to the cause that occurred first in the flow of processing.
 - Have two people sort separately, and revise the category definitions where they disagree.
 - Add a choice of reasons to the correction screen so that the reason is recorded from then on.
 
-Avoid deciding the breakdown from the agents' impressions alone. Corrections that stick in memory feel more frequent than they are.
+Avoid deciding the breakdown from the clerks' impressions alone. Corrections that stick in memory feel more frequent than they are.
 
 ## Steps for choosing a solution from the problem
 
