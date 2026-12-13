@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Trap of Solution-Driven Problem Solving: What Happens When You Build Before Understanding How Your KPI Is Structured"
-description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using invoice processing in an accounting team as the example, this article goes through how to break down the KPI, identify the problem, and estimate the effect before choosing a solution."
+description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using invoice processing in an accounting team as the example, this article goes through how to break down the KPI, identify the problem, estimate and compare the effect of each candidate solution, and then choose which one to adopt."
 date: 2026-12-03 12:00:00
 lang: en
 ref: problem-first-solution
@@ -16,7 +16,7 @@ The more complex the problem, the more likely this way of working is to fail. Wh
 
 This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples come from invoice processing in an accounting team.
 
-## Example: invoice reading where the correction rate did not fall
+## Example 1: the problem being solved was small
 
 The first example is a case where the KPI and the target were decided, and the measures were chosen without checking the causes.
 
@@ -45,7 +45,7 @@ The largest cause was a mismatch with the vendor master, the list of vendors reg
 
 The breakdown stayed unknown partly because sorting takes effort. Some cases have overlapping causes, some are sorted differently depending on who reads them, and 10% could not be determined. While sorting was put off, measures kept being added without the causes being checked.
 
-## Example: the problem being solved did not exist
+## Example 2: the problem being solved did not exist
 
 Sometimes the problem is not small but absent. The same accounting team built a tool to prevent duplicate payment of invoices. The numbers here are made up as well.
 
