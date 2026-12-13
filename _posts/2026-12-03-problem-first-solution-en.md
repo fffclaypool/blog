@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The Trap of Solution-Driven Problem Solving: What Happens When You Build Before Understanding How Your KPI Is Structured"
-description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using invoice processing in an accounting team as the example, this article goes through how to break down the KPI, identify the problem, estimate and compare the effect of each candidate solution, and then choose which one to adopt."
+title: "The Trap of Solution-Driven Problem Solving: What Happens When You Build Without Breaking Your KPI Down by Cause"
+description: "When work starts from a solution, development often goes ahead without an estimate of how far the KPI can move, and the business result falls short. Using invoice processing in an accounting team as the example, this article goes through how to break down the KPI by cause, identify the problem, estimate and compare the effect of each candidate solution, and then choose which one to adopt."
 date: 2026-12-03 12:00:00
 lang: en
 ref: problem-first-solution
@@ -12,9 +12,9 @@ translation_label: "日本語"
 
 Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. Call this way of working solution-driven problem solving.
 
-The more complex the problem, the more likely this way of working is to fail. When the KPI has many components and their shares are hard to pin down, the risk of failure becomes extremely high.
+The more complex the problem, the more likely this way of working is to fail. When several causes drive the KPI and their shares are hard to pin down, the risk of failure becomes extremely high.
 
-This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples come from invoice processing in an accounting team.
+This article shows the outcome with two examples, then goes through a way of working that starts from the problem. Break down the KPI by cause and identify the problem first, estimate how far the KPI will move if that problem is solved, and only then think about solutions. The examples come from invoice processing in an accounting team.
 
 ## Example 1: the problem being solved was small
 
@@ -90,7 +90,7 @@ So the work continues on the assumption that higher accuracy will eventually pay
 
 ## The size of the problem caps the effect
 
-A problem is identified with numbers by breaking down the KPI. "Reading accuracy is low" does not say how large it is. "15% of corrections are caused by model reading errors" does, and it fixes what share of the whole KPI the problem accounts for. That share is the size of the problem. Since it is 15% of a 30% correction rate, it is 4.5pt of the rate.
+A problem is identified with numbers by breaking down the KPI by cause. "Reading accuracy is low" does not say how large it is. "15% of corrections are caused by model reading errors" does, and it fixes what share of the whole KPI the problem accounts for. That share is the size of the problem. Since it is 15% of a 30% correction rate, it is 4.5pt of the rate.
 
 How much a solution improves the KPI can be estimated with the product below.
 
@@ -114,7 +114,7 @@ When a problem has many causes, $$p$$ for each cause becomes small. The invoice 
 
 On top of that, the more causes a problem has, the harder the breakdown is to measure. More cases have overlapping causes, more cases are classified differently by different people, and more cannot be judged at all. Because measuring takes effort, it is put off, and in the meantime work starts from the measures that come to mind most easily. Those are measures for causes the technology at hand can deal with, which are not necessarily the large causes. In the invoice example, work started from reading accuracy because that was the cause that improving the model could deal with.
 
-So the problems that most need their structure understood are the ones where that step is most often skipped. Going into a complex problem from the measures carries an extremely high risk of failure. The more complex the problem, the less the effort of measuring the breakdown first can be skipped.
+So the problems that most need a breakdown by cause are the ones where that breakdown is most often skipped. Going into a complex problem from the measures carries an extremely high risk of failure. The more complex the problem, the less the effort of measuring the breakdown first can be skipped.
 
 ## Redoing the invoice example from the breakdown of causes
 
@@ -145,7 +145,7 @@ Avoid deciding the breakdown from the clerks' impressions alone. Corrections tha
 
 ## Steps for choosing a solution from the problem
 
-To sum up the approach: break down the KPI and identify the problem with numbers first, then define how far the KPI will move if that problem is solved. Solutions come after that: estimate the effect of each candidate and choose one that reaches the target.
+To sum up the approach: break down the KPI by cause and identify the problem with numbers first, then define how far the KPI will move if that problem is solved. Solutions come after that: estimate the effect of each candidate and choose one that reaches the target.
 
 The estimate is used again after the work is done. Comparing it with the outcome shows which assumption was wrong, and the next estimate gets better.
 
@@ -154,7 +154,7 @@ The estimate is used again after the work is done. Comparing it with the outcome
 <figcaption>Flow for choosing a solution from the problem. Numbers refer to the steps below. If the estimate does not reach the target, do not build, and pick another problem.</figcaption>
 </figure>
 
-1. Break down the KPI and identify the problem with numbers. Split it into components that multiply or add up, and measure each with real data.
+1. Break down the KPI by cause and identify the problem with numbers. Measure the share of each cause with real data, not impressions.
 2. Define which KPI will move, and how far, if that problem is solved. The share of the whole that the problem accounts for is the upper limit.
 3. List candidate solutions for the problem you defined.
 4. For each candidate, estimate the effect by multiplying by the share of the problem it can remove. Give that share as a range with an upper and a lower bound, not a single value.
