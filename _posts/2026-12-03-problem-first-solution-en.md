@@ -10,7 +10,7 @@ translation: /ja/problem-first-solution/
 translation_label: "日本語"
 ---
 
-Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when the KPI is decided, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. Either way, development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. Call this way of working solution-driven problem solving.
+Projects sometimes start from a solution: "Can we do something with an LLM?" or "We want to bring in a state-of-the-art AI agent." Even when a project starts from a KPI it wants to improve, work sometimes starts from whatever measure is at hand, without checking why the KPI is not moving. The starting points differ, but in both cases development goes ahead without knowing whether the problem being solved is large enough, or whether it exists at all. Call this way of working solution-driven problem solving.
 
 The more complex the problem, the more likely this way of working is to fail. When several causes drive the KPI and their shares are hard to pin down, the risk of failure becomes extremely high.
 
