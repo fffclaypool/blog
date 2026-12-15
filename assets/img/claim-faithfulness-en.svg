@@ -3,10 +3,10 @@
 
   <text x="95" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">answer</text>
   <rect x="20" y="40" width="150" height="110" rx="4" fill="#E3EDFB" stroke="#1E6FD9"/>
-  <text x="95" y="66" font-size="11" fill="#15232E" text-anchor="middle">Returns within 14 days.</text>
-  <text x="95" y="86" font-size="11" fill="#15232E" text-anchor="middle">We pay return shipping.</text>
-  <text x="95" y="106" font-size="11" fill="#15232E" text-anchor="middle">Item must be unopened.</text>
-  <text x="95" y="126" font-size="11" fill="#15232E" text-anchor="middle">Exchanges are possible.</text>
+  <text x="95" y="66" font-size="11" fill="#15232E" text-anchor="middle">The trial lasts 14 days.</text>
+  <text x="95" y="86" font-size="11" fill="#15232E" text-anchor="middle">All features are included.</text>
+  <text x="95" y="106" font-size="11" fill="#15232E" text-anchor="middle">No credit card is needed.</text>
+  <text x="95" y="126" font-size="11" fill="#15232E" text-anchor="middle">Extensions are possible.</text>
 
   <line x1="170" y1="95" x2="206" y2="95" stroke="#6B7A86" stroke-width="1.5"/>
   <polygon points="210,95 202,91 202,99" fill="#6B7A86"/>
@@ -14,13 +14,13 @@
 
   <text x="300" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">claims</text>
   <rect x="215" y="40" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="55" font-size="10" fill="#15232E" text-anchor="middle">return window is 14 days</text>
+  <text x="300" y="55" font-size="10" fill="#15232E" text-anchor="middle">trial period is 14 days</text>
   <rect x="215" y="70" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="85" font-size="10" fill="#15232E" text-anchor="middle">return shipping is paid by us</text>
+  <text x="300" y="85" font-size="10" fill="#15232E" text-anchor="middle">all features are included</text>
   <rect x="215" y="100" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="115" font-size="10" fill="#15232E" text-anchor="middle">item must be unopened</text>
+  <text x="300" y="115" font-size="10" fill="#15232E" text-anchor="middle">no credit card is needed</text>
   <rect x="215" y="130" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="145" font-size="10" fill="#15232E" text-anchor="middle">exchanges are possible</text>
+  <text x="300" y="145" font-size="10" fill="#15232E" text-anchor="middle">extensions are possible</text>
 
   <text x="480" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">check against context</text>
   <line x1="385" y1="51" x2="411" y2="51" stroke="#6B7A86" stroke-width="1"/>

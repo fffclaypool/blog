@@ -3,10 +3,10 @@
 
   <text x="95" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">回答</text>
   <rect x="20" y="40" width="150" height="110" rx="4" fill="#E3EDFB" stroke="#1E6FD9"/>
-  <text x="95" y="66" font-size="11" fill="#15232E" text-anchor="middle">返品は 14 日以内。</text>
-  <text x="95" y="86" font-size="11" fill="#15232E" text-anchor="middle">送料は当社負担。</text>
-  <text x="95" y="106" font-size="11" fill="#15232E" text-anchor="middle">未開封が条件。</text>
-  <text x="95" y="126" font-size="11" fill="#15232E" text-anchor="middle">交換も可能。</text>
+  <text x="95" y="66" font-size="11" fill="#15232E" text-anchor="middle">試用期間は 14 日。</text>
+  <text x="95" y="86" font-size="11" fill="#15232E" text-anchor="middle">全機能を使える。</text>
+  <text x="95" y="106" font-size="11" fill="#15232E" text-anchor="middle">カードは不要。</text>
+  <text x="95" y="126" font-size="11" fill="#15232E" text-anchor="middle">延長も可能。</text>
 
   <line x1="170" y1="95" x2="206" y2="95" stroke="#6B7A86" stroke-width="1.5"/>
   <polygon points="210,95 202,91 202,99" fill="#6B7A86"/>
@@ -14,13 +14,13 @@
 
   <text x="300" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">主張</text>
   <rect x="215" y="40" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="55" font-size="10" fill="#15232E" text-anchor="middle">返品期限は 14 日</text>
+  <text x="300" y="55" font-size="10" fill="#15232E" text-anchor="middle">試用期間は 14 日</text>
   <rect x="215" y="70" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="85" font-size="10" fill="#15232E" text-anchor="middle">返送料は当社負担</text>
+  <text x="300" y="85" font-size="10" fill="#15232E" text-anchor="middle">全機能を使える</text>
   <rect x="215" y="100" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="115" font-size="10" fill="#15232E" text-anchor="middle">未開封が条件</text>
+  <text x="300" y="115" font-size="10" fill="#15232E" text-anchor="middle">カード登録は不要</text>
   <rect x="215" y="130" width="170" height="22" rx="3" fill="#EEF2F5" stroke="#D4DCE2"/>
-  <text x="300" y="145" font-size="10" fill="#15232E" text-anchor="middle">交換も可能</text>
+  <text x="300" y="145" font-size="10" fill="#15232E" text-anchor="middle">延長も可能</text>
 
   <text x="480" y="30" font-size="12" fill="#15232E" font-weight="bold" text-anchor="middle">文脈と照合</text>
   <line x1="385" y1="51" x2="411" y2="51" stroke="#6B7A86" stroke-width="1"/>
