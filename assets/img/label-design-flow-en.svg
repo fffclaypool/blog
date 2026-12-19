@@ -1,0 +1,72 @@
+<svg viewBox="0 0 736 618" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif" role="img" aria-label="How to proceed with evaluation design for a task that generates free text">
+  <rect width="736" height="618" fill="#ffffff"/>
+  <rect x="14" y="20" width="676" height="170" rx="6" fill="#FAFBFC" stroke="#D4DCE2"/>
+  <text x="28" y="42" font-size="13" font-weight="bold" fill="#15232E">Stage 1: Firm up the criteria (human labels)</text>
+  <rect x="28" y="56" width="150" height="64" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="103.0" y="80" font-size="12" font-weight="bold" fill="#E0662C" text-anchor="middle">1. Write the criteria</text>
+  <text x="103.0" y="98" font-size="10" fill="#3D4E5C" text-anchor="middle">Definition, unit, categories,</text>
+  <text x="103.0" y="112" font-size="10" fill="#3D4E5C" text-anchor="middle">annotators, casebook</text>
+  <rect x="194" y="56" width="150" height="64" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="269.0" y="80" font-size="12" font-weight="bold" fill="#E0662C" text-anchor="middle">2. Label independently</text>
+  <text x="269.0" y="98" font-size="10" fill="#3D4E5C" text-anchor="middle">Several people, the same</text>
+  <text x="269.0" y="112" font-size="10" fill="#3D4E5C" text-anchor="middle">few hundred answers</text>
+  <rect x="360" y="56" width="150" height="64" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="435.0" y="80" font-size="12" font-weight="bold" fill="#E0662C" text-anchor="middle">3. Measure agreement</text>
+  <text x="435.0" y="98" font-size="10" fill="#3D4E5C" text-anchor="middle">Agreement rate and κ</text>
+  <rect x="526" y="56" width="150" height="64" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="601.0" y="80" font-size="12" font-weight="bold" fill="#E0662C" text-anchor="middle">4. Fix the definition</text>
+  <text x="601.0" y="98" font-size="10" fill="#3D4E5C" text-anchor="middle">Read the split cases</text>
+  <text x="601.0" y="112" font-size="10" fill="#3D4E5C" text-anchor="middle">and adjudicate</text>
+  <line x1="178" y1="88" x2="190" y2="88" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="194,88 186,84 186,92" fill="#6B7A86"/>
+  <line x1="344" y1="88" x2="356" y2="88" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="360,88 352,84 352,92" fill="#6B7A86"/>
+  <line x1="510" y1="88" x2="522" y2="88" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="526,88 518,84 518,92" fill="#6B7A86"/>
+  <polyline points="601,120 601,146 269,146 269,126" fill="none" stroke="#E0662C" stroke-width="1.5"/>
+  <polygon points="269,120 265,128 273,128" fill="#E0662C"/>
+  <text x="435" y="166" font-size="11" fill="#E0662C" text-anchor="middle">After a fix, label new cases independently to check it</text>
+  <line x1="352" y1="190" x2="352" y2="202" stroke="#6B7A86" stroke-width="1.5"/>
+  <rect x="172" y="202" width="360" height="28" rx="14" fill="#ffffff" stroke="#6B7A86"/>
+  <text x="352" y="220" font-size="11" fill="#15232E" text-anchor="middle">Gold labels (split cases adjudicated)</text>
+  <line x1="352" y1="230" x2="352" y2="240" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="352,246 348,238 356,238" fill="#6B7A86"/>
+  <rect x="14" y="246" width="676" height="156" rx="6" fill="#FAFBFC" stroke="#D4DCE2"/>
+  <text x="28" y="268" font-size="13" font-weight="bold" fill="#15232E">Stage 2: Align the LLM judge</text>
+  <rect x="28" y="282" width="200" height="64" rx="4" fill="#E3EDFB" stroke="#1E6FD9"/>
+  <text x="128.0" y="306" font-size="12" font-weight="bold" fill="#1E6FD9" text-anchor="middle">5. Split the gold labels</text>
+  <text x="128.0" y="324" font-size="10" fill="#3D4E5C" text-anchor="middle">Tuning set and validation set</text>
+  <text x="128.0" y="338" font-size="10" fill="#3D4E5C" text-anchor="middle">Validation: not used for the fix</text>
+  <rect x="252" y="282" width="200" height="64" rx="4" fill="#E3EDFB" stroke="#1E6FD9"/>
+  <text x="352.0" y="306" font-size="12" font-weight="bold" fill="#1E6FD9" text-anchor="middle">6. Write the judge prompt</text>
+  <text x="352.0" y="324" font-size="10" fill="#3D4E5C" text-anchor="middle">Criteria as code, tuned on tuning set</text>
+  <rect x="476" y="282" width="200" height="64" rx="4" fill="#E3EDFB" stroke="#1E6FD9"/>
+  <text x="576.0" y="306" font-size="12" font-weight="bold" fill="#1E6FD9" text-anchor="middle">7. Check on validation set</text>
+  <text x="576.0" y="324" font-size="10" fill="#3D4E5C" text-anchor="middle">Agreement, error direction (use once)</text>
+  <line x1="228" y1="314" x2="248" y2="314" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="252,314 244,310 244,318" fill="#6B7A86"/>
+  <line x1="452" y1="314" x2="472" y2="314" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="476,314 468,310 468,318" fill="#6B7A86"/>
+  <polyline points="576,346 576,372 352,372 352,352" fill="none" stroke="#1E6FD9" stroke-width="1.5"/>
+  <polygon points="352,346 348,354 356,354" fill="#1E6FD9"/>
+  <text x="676" y="392" font-size="11" fill="#1E6FD9" text-anchor="end">If agreement is low: read tuning-set splits, fix, re-check on a new validation set</text>
+  <line x1="352" y1="402" x2="352" y2="414" stroke="#6B7A86" stroke-width="1.5"/>
+  <rect x="172" y="414" width="360" height="28" rx="14" fill="#ffffff" stroke="#6B7A86"/>
+  <text x="352" y="432" font-size="11" fill="#15232E" text-anchor="middle">An LLM judge with known error rates</text>
+  <line x1="352" y1="442" x2="352" y2="452" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="352,458 348,450 356,450" fill="#6B7A86"/>
+  <rect x="14" y="458" width="676" height="110" rx="6" fill="#FAFBFC" stroke="#D4DCE2"/>
+  <text x="28" y="480" font-size="13" font-weight="bold" fill="#15232E">Stage 3: Use it for evaluation and maintain it</text>
+  <rect x="28" y="494" width="312" height="64" rx="4" fill="#EEF2F5" stroke="#D4DCE2"/>
+  <text x="184.0" y="518" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">8. The LLM judges after each change</text>
+  <text x="184.0" y="536" font-size="10" fill="#3D4E5C" text-anchor="middle">Report accuracy corrected by the judge's error rates</text>
+  <rect x="364" y="494" width="312" height="64" rx="4" fill="#EEF2F5" stroke="#D4DCE2"/>
+  <text x="520.0" y="518" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">9. Record versions; humans audit</text>
+  <text x="520.0" y="536" font-size="10" fill="#3D4E5C" text-anchor="middle">Keep versions of the definition and judge prompt</text>
+  <text x="520.0" y="550" font-size="10" fill="#3D4E5C" text-anchor="middle">Humans label a sample of judged answers and compare</text>
+  <line x1="340" y1="526" x2="360" y2="526" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="364,526 356,522 356,530" fill="#6B7A86"/>
+  <polyline points="520,558 520,584 716,584 716,88 698,88" fill="none" stroke="#6B7A86" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="690,88 698,84 698,92" fill="#6B7A86"/>
+  <text x="508" y="602" font-size="11" fill="#3D4E5C" text-anchor="end">When the spec or question mix changes, revisit the criteria</text>
+</svg>
