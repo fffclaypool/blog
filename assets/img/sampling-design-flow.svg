@@ -1,0 +1,74 @@
+<svg viewBox="0 0 736 540" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif" role="img" aria-label="母集団から推定値までの絞り込みと、各段階で気を付けること">
+  <rect width="736" height="540" fill="#ffffff"/>
+  <polygon points="196.0,88 524.0,88 508.0,118 212.0,118" fill="#F3F5F7"/>
+  <polygon points="212.0,162 508.0,162 508.0,196 212.0,196" fill="#F3F5F7"/>
+  <polygon points="212.0,232 508.0,232 480.0,276 240.0,276" fill="#F3F5F7"/>
+  <polygon points="240.0,312 480.0,312 470.0,356 250.0,356" fill="#F3F5F7"/>
+  <line x1="360" y1="392" x2="360" y2="430" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="360,438 356,430 364,430" fill="#6B7A86"/>
+  <rect x="196.0" y="44" width="328" height="44" rx="4" fill="#EEF2F5" stroke="#D4DCE2"/>
+  <text x="360" y="63" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">知りたい母集団</text>
+  <text x="360" y="79" font-size="10" fill="#3D4E5C" text-anchor="middle">10月に契約中の顧客から届いた、日本語の問い合わせ</text>
+  <rect x="212.0" y="118" width="296" height="44" rx="4" fill="#EEF2F5" stroke="#D4DCE2"/>
+  <text x="360" y="137" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">抜き出せる範囲</text>
+  <text x="360" y="153" font-size="10" fill="#3D4E5C" text-anchor="middle">チャットのログに残っている質問</text>
+  <rect x="212.0" y="196" width="148.0" height="36" fill="#1E6FD9"/>
+  <text x="286.0" y="218.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">50%</text>
+  <rect x="360.0" y="196" width="103.6" height="36" fill="#5B97E3"/>
+  <text x="411.8" y="218.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">35%</text>
+  <rect x="463.6" y="196" width="29.6" height="36" fill="#F3B089"/>
+  <text x="478.4" y="218.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="middle">10%</text>
+  <rect x="493.2" y="196" width="14.8" height="36" fill="#E0662C"/>
+  <text x="500.6" y="218.0" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">5%</text>
+  <rect x="240.0" y="276" width="60.0" height="36" fill="#1E6FD9"/>
+  <text x="270.0" y="298.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">100件</text>
+  <rect x="300.0" y="276" width="60.0" height="36" fill="#5B97E3"/>
+  <text x="330.0" y="298.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">100件</text>
+  <rect x="360.0" y="276" width="60.0" height="36" fill="#F3B089"/>
+  <text x="390.0" y="298.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="middle">100件</text>
+  <rect x="420.0" y="276" width="60.0" height="36" fill="#E0662C"/>
+  <text x="450.0" y="298.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">100件</text>
+  <rect x="250.0" y="356" width="57.5" height="36" fill="#1E6FD9"/>
+  <text x="278.7" y="378.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">98件</text>
+  <rect x="307.5" y="356" width="56.3" height="36" fill="#5B97E3"/>
+  <text x="335.7" y="378.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">96件</text>
+  <rect x="363.8" y="356" width="54.6" height="36" fill="#F3B089"/>
+  <text x="391.1" y="378.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="middle">93件</text>
+  <rect x="418.4" y="356" width="51.6" height="36" fill="#E0662C"/>
+  <text x="444.2" y="378.0" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">88件</text>
+  <rect x="212.0" y="182" width="8" height="8" fill="#1E6FD9"/>
+  <text x="224.0" y="190" font-size="10" fill="#3D4E5C" text-anchor="start">使い方</text>
+  <rect x="274.0" y="182" width="8" height="8" fill="#5B97E3"/>
+  <text x="286.0" y="190" font-size="10" fill="#3D4E5C" text-anchor="start">アカウント</text>
+  <rect x="356.0" y="182" width="8" height="8" fill="#F3B089"/>
+  <text x="368.0" y="190" font-size="10" fill="#3D4E5C" text-anchor="start">解約</text>
+  <rect x="408.0" y="182" width="8" height="8" fill="#E0662C"/>
+  <text x="420.0" y="190" font-size="10" fill="#3D4E5C" text-anchor="start">請求</text>
+  <rect x="210.0" y="440" width="300" height="48" rx="6" fill="#ffffff" stroke="#15232E" stroke-width="1.5"/>
+  <text x="360" y="461" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">正答率の推定値　79.5%（±4.5pt）</text>
+  <text x="360" y="478" font-size="10" fill="#3D4E5C" text-anchor="middle">判定不能の扱いで、76.8%から80.5%まで変わる</text>
+  <polyline points="210.0,464 184,464 184,66 188.0,66" fill="none" stroke="#6B7A86" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="196.0,66 188.0,62 188.0,70" fill="#6B7A86"/>
+  <text x="170" y="26" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">やること</text>
+  <text x="170" y="70.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">1　母集団を文で書く</text>
+  <text x="170" y="144.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">2　抜き出せる範囲を確かめる</text>
+  <text x="170" y="218.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">3　層を切る</text>
+  <text x="170" y="298.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">4　層ごとにランダムに抜く</text>
+  <text x="170" y="378.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">5　ラベルを付ける</text>
+  <text x="170" y="468.0" font-size="11" font-weight="bold" fill="#15232E" text-anchor="end">6　重みを戻して推定する</text>
+  <text x="548" y="26" font-size="11" font-weight="bold" fill="#E0662C" text-anchor="start">気を付けること</text>
+  <text x="548" y="63.0" font-size="10" fill="#3D4E5C" text-anchor="start">期間、顧客、言語、除外する</text>
+  <text x="548" y="77.0" font-size="10" fill="#3D4E5C" text-anchor="start">条件まで書く</text>
+  <text x="548" y="137.0" font-size="10" fill="#3D4E5C" text-anchor="start">電話やメールの問い合わせ、</text>
+  <text x="548" y="151.0" font-size="10" fill="#3D4E5C" text-anchor="start">消えたログは入らない</text>
+  <text x="548" y="211.0" font-size="10" fill="#3D4E5C" text-anchor="start">層に使えるのは、抜く前に</text>
+  <text x="548" y="225.0" font-size="10" fill="#3D4E5C" text-anchor="start">全件で分かる属性だけ</text>
+  <text x="548" y="284.0" font-size="10" fill="#3D4E5C" text-anchor="start">特定の時期、低評価が付いた</text>
+  <text x="548" y="298.0" font-size="10" fill="#3D4E5C" text-anchor="start">会話、開発に使った事例を</text>
+  <text x="548" y="312.0" font-size="10" fill="#3D4E5C" text-anchor="start">避ける</text>
+  <text x="548" y="371.0" font-size="10" fill="#3D4E5C" text-anchor="start">判定不能は難しい事例に偏る</text>
+  <text x="548" y="385.0" font-size="10" fill="#3D4E5C" text-anchor="start">件数を層ごとに数える</text>
+  <text x="548" y="461.0" font-size="10" fill="#3D4E5C" text-anchor="start">層の割合を記録していないと</text>
+  <text x="548" y="475.0" font-size="10" fill="#3D4E5C" text-anchor="start">重みを戻せない</text>
+  <text x="360" y="520" font-size="11" fill="#3D4E5C" text-anchor="middle">母集団は変わる。抜き方を記録し、定期的に抜き直す</text>
+</svg>
