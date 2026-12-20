@@ -2,7 +2,7 @@
 layout: post
 title: "How to Design the Labels for an Evaluation Set"
 description: "An evaluation number is never more accurate than the definition of the labels behind it. Using a support chatbot as the example, this article goes through how to write the definition of a judgment, how to compute the agreement rate and κ, how to revise the definition from the cases where annotators split, and how to check an LLM judge against human labels."
-date: 2026-12-18 01:00:00
+date: 2026-12-19 01:00:00
 lang: en
 ref: label-design
 permalink: /en/label-design/

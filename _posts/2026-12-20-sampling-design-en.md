@@ -2,7 +2,7 @@
 layout: post
 title: "How to Design the Sampling for an Evaluation Set"
 description: "Accuracy can go up in the staging environment while the online KPI gets worse in production. Using a support chatbot as the example, this article goes through the possible factors, the steps for sampling at random from production, stratification and weighting, sample size and error, the split between a development set and a release-decision set, the failure-case set built after release, and resampling."
-date: 2026-12-18 02:00:00
+date: 2026-12-20 02:00:00
 lang: en
 ref: sampling-design
 permalink: /en/sampling-design/
