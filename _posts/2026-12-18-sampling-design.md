@@ -6,6 +6,8 @@ date: 2026-12-18 02:00:00
 lang: ja
 ref: sampling-design
 permalink: /ja/sampling-design/
+translation: /en/sampling-design/
+translation_label: "English"
 ---
 
 リリース前の検証環境（STG）で評価セットを実行すると、チャットボットの正答率は69%から78%に上がった。ところが、この変更をリリースすると、本番のオンライン KPI は下がった。
