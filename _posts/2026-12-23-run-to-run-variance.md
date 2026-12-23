@@ -6,6 +6,8 @@ date: 2026-12-23 01:00:00
 lang: ja
 ref: run-to-run-variance
 permalink: /ja/run-to-run-variance/
+translation: /en/run-to-run-variance/
+translation_label: "English"
 ---
 
 「解約したら、今月分の料金は返ってきますか」という問い合わせを、LLM に分類させる。1回目は「解約」、2回目は「請求」が返ってきた。プロンプトもモデルも変えていない。
