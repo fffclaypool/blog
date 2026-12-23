@@ -1,0 +1,41 @@
+<svg viewBox="0 0 736 446" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif" role="img" aria-label="実行ごとにラベルが変わるときの進め方">
+  <rect width="736" height="446" fill="#ffffff"/>
+  <text x="202.0" y="28" font-size="13" font-weight="bold" fill="#15232E" text-anchor="middle">進め方</text>
+  <text x="388" y="28" font-size="13" font-weight="bold" fill="#15232E">この記事の例での数字</text>
+  <rect x="52" y="48" width="300" height="54" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="202.0" y="72.0" font-size="12" font-weight="bold" fill="#B5481A" text-anchor="middle">1　どれだけ変わるかを測る</text>
+  <text x="202.0" y="89.0" font-size="10" fill="#3D4E5C" text-anchor="middle">同じ問い合わせを、5回ずつ分類する</text>
+  <line x1="352" y1="75.0" x2="380" y2="75.0" stroke="#D4DCE2"/>
+  <text x="388" y="79.0" font-size="10.5" fill="#15232E">400件のうち80件で、ラベルが変わる</text>
+  <line x1="202.0" y1="102" x2="202.0" y2="117" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="202.0,123 198.0,116 206.0,116" fill="#6B7A86"/>
+  <rect x="52" y="124" width="300" height="54" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="202.0" y="148.0" font-size="12" font-weight="bold" fill="#B5481A" text-anchor="middle">2　後段の処理が変わるかを確かめる</text>
+  <text x="202.0" y="165.0" font-size="10" fill="#3D4E5C" text-anchor="middle">入れ替わるラベルの組で数える</text>
+  <line x1="352" y1="151.0" x2="380" y2="151.0" stroke="#D4DCE2"/>
+  <text x="388" y="155.0" font-size="10.5" fill="#15232E">担当のチームが変わるのは42件</text>
+  <line x1="202.0" y1="178" x2="202.0" y2="193" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="202.0,199 198.0,192 206.0,192" fill="#6B7A86"/>
+  <rect x="52" y="200" width="300" height="54" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <text x="202.0" y="224.0" font-size="12" font-weight="bold" fill="#B5481A" text-anchor="middle">3　読んで、原因を分ける</text>
+  <text x="202.0" y="241.0" font-size="10" fill="#3D4E5C" text-anchor="middle">人間が付けても割れるかを確かめる</text>
+  <line x1="352" y1="227.0" x2="380" y2="227.0" stroke="#D4DCE2"/>
+  <text x="388" y="231.0" font-size="10.5" fill="#15232E">34件は定義か入力、8件はプロンプトか設定</text>
+  <line x1="202.0" y1="254" x2="202.0" y2="269" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="202.0,275 198.0,268 206.0,268" fill="#6B7A86"/>
+  <rect x="52" y="276" width="300" height="54" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="202.0" y="300.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">4　原因ごとに直す</text>
+  <text x="202.0" y="317.0" font-size="10" fill="#3D4E5C" text-anchor="middle">定義、ラベルの種類、プロンプト、設定</text>
+  <line x1="352" y1="303.0" x2="380" y2="303.0" stroke="#D4DCE2"/>
+  <text x="388" y="307.0" font-size="10.5" fill="#15232E">担当が変わるのは、42件から12件に減る</text>
+  <line x1="202.0" y1="330" x2="202.0" y2="345" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="202.0,351 198.0,344 206.0,344" fill="#6B7A86"/>
+  <rect x="52" y="352" width="300" height="54" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="202.0" y="376.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">5　残った分は、人に回す</text>
+  <text x="202.0" y="393.0" font-size="10" fill="#3D4E5C" text-anchor="middle">票が割れた問い合わせを選ぶ</text>
+  <line x1="352" y1="379.0" x2="380" y2="379.0" stroke="#D4DCE2"/>
+  <text x="388" y="383.0" font-size="10.5" fill="#15232E">12件を、人が振り分ける</text>
+  <polyline points="52,379.0 30,379.0 30,75.0 44,75.0" fill="none" stroke="#6B7A86" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="51,75.0 44,71.0 44,79.0" fill="#6B7A86"/>
+  <text x="52" y="432" font-size="10" fill="#3D4E5C">直したら、1に戻って測り直す</text>
+</svg>
