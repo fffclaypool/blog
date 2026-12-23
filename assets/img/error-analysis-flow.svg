@@ -1,0 +1,84 @@
+<svg viewBox="0 0 736 634" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif" role="img" aria-label="精度改善の手順ごとの、LLM 以前から変わらないことと、LLM 以後に変わること">
+  <rect width="736" height="634" fill="#ffffff"/>
+  <text x="100.0" y="30" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">手順</text>
+  <text x="288.0" y="30" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">LLM 以前から変わらないこと</text>
+  <text x="556.0" y="30" font-size="12" font-weight="bold" fill="#15232E" text-anchor="middle">LLM 以後に変わること</text>
+  <rect x="30" y="48" width="140" height="80" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="100.0" y="92.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">1　誤りを集める</text>
+  <rect x="184" y="48" width="208" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2"/>
+  <text x="196" y="92.0" font-size="10.5" fill="#15232E">誤った事例を、100件ほど集める</text>
+  <rect x="404" y="48" width="304" height="80" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <rect x="414" y="80.0" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="459.0" y="91.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">照合で決まらない</text>
+  <text x="530" y="91.5" font-size="10.5" fill="#15232E">正誤を、判定で決める</text>
+  <line x1="100.0" y1="128" x2="100.0" y2="135" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="100.0,141 96.0,134 104.0,134" fill="#6B7A86"/>
+  <rect x="30" y="142" width="140" height="80" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="100.0" y="186.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">2　原因で分ける</text>
+  <rect x="184" y="142" width="208" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2"/>
+  <text x="196" y="176.0" font-size="10.5" fill="#15232E">事例を読み、種類を作る</text>
+  <text x="196" y="196.0" font-size="10.5" fill="#15232E">部品があれば、部品に割り当てる</text>
+  <rect x="404" y="142" width="304" height="80" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <rect x="414" y="152.0" width="62" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="444.8" y="163.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">学習しない</text>
+  <text x="530" y="163.5" font-size="10.5" fill="#15232E">読む前には、見当が付かない</text>
+  <rect x="414" y="174.0" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="459.0" y="185.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">照合で決まらない</text>
+  <text x="530" y="185.5" font-size="10.5" fill="#15232E">判定の誤りが、種類に加わる</text>
+  <rect x="414" y="196.0" width="109" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="468.5" y="207.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">手順が決まっていない</text>
+  <text x="530" y="207.5" font-size="10.5" fill="#15232E">最初に誤ったステップを探す</text>
+  <line x1="100.0" y1="222" x2="100.0" y2="229" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="100.0,235 96.0,228 104.0,228" fill="#6B7A86"/>
+  <rect x="30" y="236" width="140" height="80" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="100.0" y="280.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">3　直す順を決める</text>
+  <rect x="184" y="236" width="208" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2"/>
+  <text x="196" y="270.0" font-size="10.5" fill="#15232E">種類ごとに数える</text>
+  <text x="196" y="290.0" font-size="10.5" fill="#15232E">割合を、改善の上限として読む</text>
+  <rect x="404" y="236" width="304" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2" stroke-dasharray="4 3"/>
+  <text x="416" y="280.0" font-size="10.5" fill="#3D4E5C">変わらない</text>
+  <line x1="100.0" y1="316" x2="100.0" y2="323" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="100.0,329 96.0,322 104.0,322" fill="#6B7A86"/>
+  <rect x="30" y="330" width="140" height="80" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="100.0" y="374.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">4　直す</text>
+  <rect x="184" y="330" width="208" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2"/>
+  <text x="196" y="374.0" font-size="10.5" fill="#15232E">読む事例と、測る事例を分ける</text>
+  <rect x="404" y="330" width="304" height="80" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <rect x="414" y="351.0" width="62" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="444.8" y="362.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">学習しない</text>
+  <text x="530" y="362.5" font-size="10.5" fill="#15232E">プロンプト、検索、文書を直す</text>
+  <text x="530" y="384.5" font-size="10.5" fill="#15232E">1回を数分で試せる</text>
+  <line x1="100.0" y1="410" x2="100.0" y2="417" stroke="#6B7A86" stroke-width="1.5"/>
+  <polygon points="100.0,423 96.0,416 104.0,416" fill="#6B7A86"/>
+  <rect x="30" y="424" width="140" height="80" rx="4" fill="#E4EEFB" stroke="#2A6FDB"/>
+  <text x="100.0" y="468.0" font-size="12" font-weight="bold" fill="#1F57B0" text-anchor="middle">5　確かめる</text>
+  <rect x="184" y="424" width="208" height="80" rx="4" fill="#ffffff" stroke="#D4DCE2"/>
+  <text x="196" y="468.0" font-size="10.5" fill="#15232E">測り直して、種類ごとの変化を見る</text>
+  <rect x="404" y="424" width="304" height="80" rx="4" fill="#FCEFE7" stroke="#E0662C"/>
+  <rect x="414" y="434.0" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="459.0" y="445.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">実行ごとに変わる</text>
+  <text x="530" y="445.5" font-size="10.5" fill="#15232E">複数回実行して、差を読む</text>
+  <rect x="414" y="456.0" width="62" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="444.8" y="467.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">学習しない</text>
+  <text x="530" y="467.5" font-size="10.5" fill="#15232E">定期的に測り直す</text>
+  <rect x="414" y="478.0" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="459.0" y="489.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">照合で決まらない</text>
+  <text x="530" y="489.5" font-size="10.5" fill="#15232E">正解とされた回答も読む</text>
+  <polyline points="30,464.0 14,464.0 14,88.0 22,88.0" fill="none" stroke="#6B7A86" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="29,88.0 22,84.0 22,92.0" fill="#6B7A86"/>
+  <text x="30" y="522" font-size="10" fill="#3D4E5C">確かめたら、1に戻る</text>
+  <line x1="30" y1="534" x2="708" y2="534" stroke="#D4DCE2"/>
+  <text x="30" y="556" font-size="10.5" font-weight="bold" fill="#15232E">札は、違いが生じる条件を示す</text>
+  <rect x="30" y="570" width="62" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="60.8" y="581.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">学習しない</text>
+  <text x="146" y="581.5" font-size="10" fill="#3D4E5C">モデルを学習せず、提供されたものを使う</text>
+  <rect x="384" y="570" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="429.0" y="581.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">照合で決まらない</text>
+  <text x="500" y="581.5" font-size="10" fill="#3D4E5C">正誤が、正解との一致では決まらない</text>
+  <rect x="30" y="592" width="90" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="75.0" y="603.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">実行ごとに変わる</text>
+  <text x="146" y="603.5" font-size="10" fill="#3D4E5C">同じ入力でも、実行ごとに出力が変わる</text>
+  <rect x="384" y="592" width="109" height="16" rx="8" fill="#ffffff" stroke="#E0662C"/>
+  <text x="438.5" y="603.5" font-size="9.5" font-weight="bold" fill="#B5481A" text-anchor="middle">手順が決まっていない</text>
+  <text x="500" y="603.5" font-size="10" fill="#3D4E5C">何をどの順に行うかを、モデルが決める</text>
+</svg>
