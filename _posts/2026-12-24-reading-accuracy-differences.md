@@ -6,6 +6,8 @@ date: 2026-12-24 01:00:00
 lang: ja
 ref: reading-accuracy-differences
 permalink: /ja/reading-accuracy-differences/
+translation: /en/reading-accuracy-differences/
+translation_label: "English"
 ---
 
 検索に再ランキングを足して、同じ400件で評価をやり直した。直す前の構成 A の正答率は79.5%で、再ランキングを足した構成 B は81.15%だった。この1.65pt の差だけでは、再ランキングに効果があったとは言えない。同じ400件で対にして比べても、差の95%信頼区間は -1.8pt から +5.1pt で、0をまたぐ。
