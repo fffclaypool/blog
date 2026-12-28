@@ -10,7 +10,7 @@ translation: /ja/reading-accuracy-differences/
 translation_label: "日本語"
 ---
 
-Reranking was added to retrieval, and the evaluation was rerun on the same 400 cases. The accuracy of configuration A, before the fix, was 79.5%, and that of configuration B, with reranking, was 81.15%. This difference of 1.65 points alone does not show that reranking had an effect. Even when the two are compared in pairs on the same 400 cases, the 95% confidence interval of the difference runs from -1.8 to +5.1 points and includes 0.
+Reranking was added to retrieval, and the evaluation was rerun on the same 400 cases. The accuracy of configuration A, before the fix, was 79.5%, and that of configuration B, with reranking, was 81.15%. This difference of 1.65 points alone does not show that reranking had an effect. Even when the results of A and B are matched case by case on the same 400 cases, the 95% confidence interval of the difference runs from -1.8 to +5.1 points and includes 0.
 
 The causes of an interval this wide can be measured separately. Rerunning with nothing changed is enough to flip the correctness of 34 of the 400 cases. When the width of the interval is split by variance, 75% comes from this run-to-run variation and 25% from which cases were sampled. The former shrinks with more runs, and the latter shrinks only with more cases. Even when each configuration is run five times and the averages are compared, 400 cases can detect only a difference larger than 3.1 points.
 
@@ -92,9 +92,18 @@ Steps 1 and 2 build the breakdown figure. Steps 3 and 4 reduce the parts of the 
 
 ## 1. Compare in pairs on the same cases
 
-First, get the overall width. It corresponds to the top bar in the breakdown figure. A and B are measured on the same 400 cases. For each case, put the correctness under A next to the correctness under B.
+First, get the overall width. It corresponds to the top bar in the breakdown figure.
 
-| Stratum | Share in production | Both correct | Incorrect to correct | Correct to incorrect | Both incorrect |
+The standard error of the difference can be computed with an unpaired calculation or a paired calculation.
+
+| Calculation | How A and B are treated | Variance of the difference |
+| --- | --- | --- |
+| Unpaired calculation | As if they were measured on different cases. The correspondence between cases is not used | Add the variance of A and the variance of B |
+| Paired calculation | The result of A and the result of B on the same case are treated as a pair | For each case, subtract the correctness under A from the correctness under B, and use the variance of that difference |
+
+A and B are measured on the same 400 cases, so the paired calculation is used. For each case, put the correctness under A next to the correctness under B.
+
+| Stratum | Share | Both correct | Incorrect to correct | Correct to incorrect | Both incorrect |
 | --- | --- | --- | --- | --- | --- |
 | How-to | 50% | 83 | 4 | 3 | 10 |
 | Account | 35% | 76 | 6 | 4 | 14 |
@@ -102,7 +111,7 @@ First, get the overall width. It corresponds to the top bar in the breakdown fig
 | Billing | 5% | 44 | 9 | 6 | 41 |
 | Total | | 258 | 27 | 18 | 97 |
 
-Only the 45 cases whose correctness flipped decide the difference. The 258 cases that are correct under both and the 97 that are incorrect under both have nothing to do with it.
+Only the 45 cases whose correctness flipped decide the difference. For the 258 cases that are correct under both and the 97 that are incorrect under both, the per-case difference is 0. They count toward the number of cases, but they enter both the mean and the variance of the difference as 0.
 
 In stratum $$h$$, let $$b_h$$ be the number of cases that went from incorrect to correct and $$c_h$$ the number that went from correct to incorrect. The per-case difference is +1 for incorrect to correct, -1 for correct to incorrect, and 0 otherwise. The mean difference $$d_h$$ and the variance $$s_h^2$$ of each stratum are given by the following formulas. The variance is the mean of the squares minus the square of the mean<sup id="note-ref-1"><a href="#note-1">1</a></sup>.
 
@@ -116,24 +125,24 @@ $$
 d = \sum_h W_h \, d_h, \qquad V = \sum_h W_h^2 \, \frac{s_h^2}{n_h}, \qquad \mathrm{SE} = \sqrt{V}, \qquad d \pm 1.96 \, \mathrm{SE}
 $$
 
-| Stratum | $$W_h$$ | $$b_h$$ | $$c_h$$ | $$d_h$$ | $$s_h^2$$ | $$W_h^2 \, s_h^2 / n_h$$ (squared points) |
-| --- | --- | --- | --- | --- | --- | --- |
-| How-to | 0.50 | 4 | 3 | +1 point | 0.0699 | 1.7475 |
-| Account | 0.35 | 6 | 4 | +2 points | 0.0996 | 1.2201 |
-| Cancellation | 0.10 | 8 | 5 | +3 points | 0.1291 | 0.1291 |
-| Billing | 0.05 | 9 | 6 | +3 points | 0.1491 | 0.0373 |
-| Total | | | | 1.65 points | | 3.1340 |
+| Stratum | $$W_h$$ | $$n_h$$ | $$b_h$$ | $$c_h$$ | $$d_h$$ | $$s_h^2$$ | $$W_h^2 \, s_h^2 / n_h$$ (squared points) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| How-to | 0.50 | 100 | 4 | 3 | +1 point | 0.0699 | 1.7475 |
+| Account | 0.35 | 100 | 6 | 4 | +2 points | 0.0996 | 1.2201 |
+| Cancellation | 0.10 | 100 | 8 | 5 | +3 points | 0.1291 | 0.1291 |
+| Billing | 0.05 | 100 | 9 | 6 | +3 points | 0.1491 | 0.0373 |
+| Total | | 400 | | | 1.65 points | | 3.1340 |
 
 The weighted difference is 1.65 points. $$V$$ is 3.1340, and the standard error is its square root, 1.77 points. The 95% confidence interval is 1.65 ± 1.96 × 1.77, which runs from -1.8 to +5.1 points. It includes 0, so at this point it is not possible to say that accuracy went up or that it went down.
 
 The width of this interval contains not only the part from case sampling but also the part from run-to-run variation. The correctness of each case was observed in a single run. A comparison with one run each cannot separate the two. Separating them takes the next step.
 
-Without pairing, the interval is even wider.
+With the unpaired calculation, the interval is even wider<sup id="note-ref-2"><a href="#note-2">2</a></sup>.
 
-| How to compare | Standard error of the difference | 95% confidence interval |
+| Calculation | Standard error of the difference | 95% confidence interval |
 | --- | --- | --- |
-| Compare A and B as if they were measured on different cases | 3.19 points | -4.6 to +7.9 points |
-| Compare in pairs on the same cases | 1.77 points | -1.8 to +5.1 points |
+| Unpaired calculation | 3.19 points | -4.6 to +7.9 points |
+| Paired calculation | 1.77 points | -1.8 to +5.1 points |
 
 Pairing narrows the interval because the difficulty of a case is shared between A and B. A hard question tends to be wrong under both A and B, and an easy one tends to be right under both. Comparing on the same cases removes this shared part from the difference. Miller (2024) recommends analyzing paired differences when two models are compared on the same questions.
 
@@ -175,7 +184,7 @@ The first term comes from the mean difference over repeated runs being different
 
 The second term is computed from the rate at which correctness disagrees between runs. Let $$p_i$$ be the probability that case $$i$$ is correct in a single run of A. The variance of correctness in a single run is $$p_i(1 - p_i)$$. The probability that correctness disagrees between two runs is $$2 p_i (1 - p_i)$$, which is twice the variance.
 
-There are 10 ways to pick two runs out of five. For each case, compute the share of the 10 pairs in which correctness disagrees, and average it over the stratum. Let this value be $$r_h^A$$ for A and $$r_h^B$$ for B. The variance from the correctness of A changing between runs is $$r_h^A / 2$$, and for B it is $$r_h^B / 2$$. The difference contains the variation of both A and B. The runs of A and B are independent, so the variances add.
+There are 10 ways to pick two runs out of five. For each case, compute the share of the 10 pairs in which correctness disagrees, and average it over the stratum. Let this value be $$r_h^A$$ for A and $$r_h^B$$ for B. The variance from the correctness of A changing between runs is $$r_h^A / 2$$, and for B it is $$r_h^B / 2$$<sup id="note-ref-3"><a href="#note-3">3</a></sup>. The difference contains the variation of both A and B. The runs of A and B are independent, so the variances add.
 
 The judgment part is computed in the same way. Let $$q$$ be the probability that the same answer is judged correct. The variance of the judgment is $$q(1 - q)$$. The probability that two judgments disagree is $$2q(1 - q)$$. Judge every answer from the five runs once more. Let the rate at which correctness flips be $$j_h^A$$ for A and $$j_h^B$$ for B.
 
@@ -185,20 +194,48 @@ $$
 
 This $$r_h$$ is the part of the variance of the difference that comes from run-to-run variation. $$j_h$$ is the part of it that comes from the judgment changing.
 
-The part from case sampling is computed from the five-run averages. For each case, subtract the share of runs in which A was correct from the share in which B was correct. Let $$t_h^2$$ be the variance of this value in stratum $$h$$. Because it is an average of five runs, the run-to-run part inside $$t_h^2$$ is one fifth of its original size. What remains after subtracting that is the part from case sampling.
+The part from case sampling is computed from the five-run averages. For each case, subtract the share of runs in which A was correct from the share in which B was correct. Let $$t_h^2$$ be the variance of this value in stratum $$h$$. Because it is an average of five runs, the run-to-run part inside $$t_h^2$$ is one fifth of its original size. What remains after subtracting that is the part from case sampling<sup id="note-ref-4"><a href="#note-4">4</a></sup>.
 
 $$
 s_{h,\mathrm{judge}}^2 = j_h, \qquad s_{h,\mathrm{ans}}^2 = r_h - j_h, \qquad s_{h,\mathrm{case}}^2 = t_h^2 - \frac{r_h}{5}
 $$
 
-The measured values are as follows.
+The measured results are shown as counts. For each case, the five results are all the same, split 4 to 1, or split 3 to 2. The share of disagreeing pairs is 0, 0.4, and 0.6, in that order.
 
-| Stratum | $$r_h^A$$ | $$r_h^B$$ | $$r_h$$ | $$j_h^A$$ | $$j_h^B$$ | $$j_h$$ | $$t_h^2$$ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| How-to | 0.052 | 0.048 | 0.05 | 0.022 | 0.018 | 0.02 | 0.0299 |
-| Account | 0.082 | 0.078 | 0.08 | 0.028 | 0.032 | 0.03 | 0.0356 |
-| Cancellation | 0.098 | 0.102 | 0.10 | 0.032 | 0.028 | 0.03 | 0.0491 |
-| Billing | 0.108 | 0.112 | 0.11 | 0.038 | 0.042 | 0.04 | 0.0611 |
+| Stratum | Configuration | All the same | Split 4 to 1 | Split 3 to 2 | Disagreeing pairs |
+| --- | --- | --- | --- | --- | --- |
+| How-to | A | 88 | 10 | 2 | 0.052 |
+| How-to | B | 89 | 9 | 2 | 0.048 |
+| Account | A | 81 | 16 | 3 | 0.082 |
+| Account | B | 82 | 15 | 3 | 0.078 |
+| Cancellation | A | 77 | 20 | 3 | 0.098 |
+| Cancellation | B | 76 | 21 | 3 | 0.102 |
+| Billing | A | 75 | 21 | 4 | 0.108 |
+| Billing | B | 74 | 22 | 4 | 0.112 |
+
+The rightmost column, the share of disagreeing pairs, is $$r_h^A$$ and $$r_h^B$$. For A in How-to, it is (10 × 0.4 + 2 × 0.6) / 100 = 0.052. It is close to the 5 of 100 cases that flipped when A was run only once more.
+
+For the judgment, the 500 answers of each stratum and configuration, five runs of 100 cases, were judged once more.
+
+| Stratum | Configuration | Answers whose correctness flipped | Share of the 500 answers |
+| --- | --- | --- | --- |
+| How-to | A | 11 | 0.022 |
+| How-to | B | 9 | 0.018 |
+| Account | A | 14 | 0.028 |
+| Account | B | 16 | 0.032 |
+| Cancellation | A | 16 | 0.032 |
+| Cancellation | B | 14 | 0.028 |
+| Billing | A | 19 | 0.038 |
+| Billing | B | 21 | 0.042 |
+
+The rightmost column is $$j_h^A$$ and $$j_h^B$$. For A in How-to, it is 11 / 500 = 0.022. The values of $$r_h$$ and $$j_h$$, averaged over A and B, and the variance $$t_h^2$$ of the difference in five-run averages are as follows.
+
+| Stratum | $$r_h$$ | $$j_h$$ | $$t_h^2$$ |
+| --- | --- | --- | --- |
+| How-to | 0.05 | 0.02 | 0.0299 |
+| Account | 0.08 | 0.03 | 0.0356 |
+| Cancellation | 0.10 | 0.03 | 0.0491 |
+| Billing | 0.11 | 0.04 | 0.0611 |
 
 Applying the formulas gives the following breakdown for each stratum.
 
@@ -250,7 +287,7 @@ $$
 
 With five runs each, this is 0.7765 + 2.3575 / 5 = 1.2480, which matches the variance computed from the table above.
 
-| Number of runs | $$V(K)$$ | Standard error of the difference | Half-width of the 95% confidence interval |
+| Number of runs | $$V(K)$$ | Standard error of the difference | Half-width of the 95% interval |
 | --- | --- | --- | --- |
 | 1 run each | 3.1340 | 1.77 points | ±3.5 points |
 | 5 runs each | 1.2480 | 1.12 points | ±2.2 points |
@@ -323,7 +360,52 @@ The same thing happens to the release-decision set if it is used many times. Rep
 | -1 | 3 | -1.01 | 1.0201 |
 | 0 | 93 | -0.01 | 0.0001 |
 
-Computed by the definition, it is (4 × 0.9801 + 3 × 1.0201 + 93 × 0.0001) / 100 = 0.0699. The same value comes from subtracting the square of the mean from the mean of the squares. Both +1 and -1 become 1 when squared, so the mean of the squares is the share of cases whose correctness flipped, 7 / 100 = 0.07. The square of the mean is 0.0001, and subtracting it gives 0.0699. The square of the mean is small, so $$s_h^2$$ is almost the same as the share of flipped cases.
+Computed by the definition, it is (4 × 0.9801 + 3 × 1.0201 + 93 × 0.0001) / 100 = 0.0699. The same value comes from subtracting the square of the mean from the mean of the squares. Both +1 and -1 become 1 when squared, so the mean of the squares is the share of cases whose correctness flipped, 7 / 100 = 0.07. The square of the mean is 0.0001, and subtracting it gives 0.0699. The square of the mean is small, so $$s_h^2$$ is almost the same as the share of flipped cases. <a href="#note-ref-1">↩</a>
+
+<span id="note-2"></span>2\. The 3.19 points comes from the same results on the 400 cases, computed with the unpaired calculation. It is not a separate measurement on different cases.
+
+Let $$p_{A,h}$$ and $$p_{B,h}$$ be the accuracy of A and of B in stratum $$h$$. In the first table of step 1, the correct answers of A are the sum of "Both correct" and "Correct to incorrect". The correct answers of B are the sum of "Both correct" and "Incorrect to correct".
+
+In the unpaired calculation, the per-case variance of the difference is taken to be the sum of the variance of A and the variance of B. The variance of a value that is 1 for correct and 0 for incorrect is $$p(1-p)$$, where $$p$$ is the accuracy. $$V$$ is given by the following formula.
+
+$$
+V = \sum_h W_h^2 \, \frac{p_{A,h}(1 - p_{A,h}) + p_{B,h}(1 - p_{B,h})}{n_h}
+$$
+
+| Stratum | $$W_h$$ | $$n_h$$ | $$p_{A,h}$$ | $$p_{B,h}$$ | Variance sum | $$W_h^2$$ × variance sum / $$n_h$$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| How-to | 0.50 | 100 | 0.86 | 0.87 | 0.2335 | 5.8375 |
+| Account | 0.35 | 100 | 0.80 | 0.82 | 0.3076 | 3.7681 |
+| Cancellation | 0.10 | 100 | 0.60 | 0.63 | 0.4731 | 0.4731 |
+| Billing | 0.05 | 100 | 0.50 | 0.53 | 0.4991 | 0.1248 |
+| Total | | 400 | | | | 10.2035 |
+
+The variance sum is the variance of A plus the variance of B. The rightmost column is in squared points. Adding it up, $$V$$ is 10.2035. The standard error is its square root, 3.19 points. The 95% confidence interval is 1.65 ± 1.96 × 3.19, which runs from -4.6 to +7.9 points. <a href="#note-ref-2">↩</a>
+
+<span id="note-3"></span>3\. The share of disagreeing pairs is counted for each case as follows. Take a case that was correct in four of the five runs and incorrect in one. Of the 10 ways to pick two runs, correctness disagrees in the 4 that pair the incorrect run with one of the four correct runs. The share is 4 / 10 = 0.4. For a case that was correct in all five runs, the share is 0.
+
+Half of this 0.4, which is 0.2, is the estimate of the variance for this case. The share is divided by 2 because there are two ways to disagree: correct then incorrect, and incorrect then correct. The table shows two runs of a case that is correct with probability $$p$$ in a single run.
+
+| First run | Second run | Probability | Correctness |
+| --- | --- | --- | --- |
+| Correct | Correct | $$p \times p$$ | Same |
+| Correct | Incorrect | $$p \times (1-p)$$ | Disagrees |
+| Incorrect | Correct | $$(1-p) \times p$$ | Disagrees |
+| Incorrect | Incorrect | $$(1-p) \times (1-p)$$ | Same |
+
+Each of the two ways to disagree has the same probability as the variance formula $$p(1-p)$$. The probability of disagreement is their sum, $$2p(1-p)$$, which is twice the variance. The 0.4 counted from the five runs is an estimate of this probability, so dividing it by 2 gives an estimate of the variance. The unbiased sample variance of the five results is also 0.2. <a href="#note-ref-3">↩</a>
+
+<span id="note-4"></span>4\. For a case that A answered correctly in four of five runs and B in all five, the value is 1.0 - 0.8 = +0.2. This +0.2 does not necessarily mean that B is really better. A may simply have missed once by chance. Besides the case-to-case differences, $$t_h^2$$ still contains this run-to-run variation.
+
+What is left is one fifth of $$r_h$$, the value for one run each. Averaging five independent measurements divides the variance by five, in the same way that the squared standard error is the variance divided by the number of cases. In the How-to stratum, 0.05 / 5 = 0.01 is left. Subtracting it from the 0.0299 of $$t_h^2$$ gives 0.0199, the part from case sampling.
+
+| Number of runs | Part from case sampling | Part from run-to-run variation | Total |
+| --- | --- | --- | --- |
+| 1 run each | 0.0199 | 0.05 | 0.0699 |
+| Average of 5 runs each | 0.0199 | 0.01 | 0.0299 |
+| The floor as runs keep increasing | 0.0199 | 0 | 0.0199 |
+
+The total for one run each is $$s_h^2$$ from step 1, and the total for five runs each is $$t_h^2$$. Adding runs shrinks only the part from run-to-run variation. <a href="#note-ref-4">↩</a>
 
 ## References
 
